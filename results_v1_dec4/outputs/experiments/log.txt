@@ -1,0 +1,86 @@
+W1124 01:21:46.880000 11558 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+parts: {'fit': 2983, 'val': 721, 'dev': 549}
+{"name": "tfidf|short", "top1": 0.8934350439204809, "lo": 0.867127659574468, "hi": 0.9200998849336206, "top3": 0.977346278317152, "mrr": 0.9376757623636958, "auroc": 0.9791680285649237}
+{"name": "tfidf|long", "top1": 0.8952843273231623, "lo": 0.8643430188725132, "hi": 0.9266995486595382, "top3": 0.9805825242718447, "mrr": 0.9392433348744027, "auroc": 0.9827371949092969}
+{"name": "tfidf|norm", "top1": 0.883495145631068, "lo": 0.8544661771306562, "hi": 0.9133039697410937, "top3": 0.9750346740638003, "mrr": 0.9296474253131671, "auroc": 0.9708251606020197}
+norm top terms ['df', 'yields', 'placement', 'logs output', 'confident', 'item', 'identified', 'applying', 'earlier', 'code web_search', 'determine', 'place', 'return', 'heading', 'simplifies', 'question', 'loop repeating', 'repetitive', 'repetitive loop', 'output code', 'computation', 'repeating', 'conclude', 'suggestion', 'df df']
+{"name": "lightgbm|all", "top1": 0.7586685159500693, "lo": 0.7204486255795975, "hi": 0.7978727415679856, "top3": 0.9459084604715673, "mrr": 0.8559595359179271}
+{"name": "lightgbm|no_length", "top1": 0.6171983356449375, "lo": 0.556637384403658, "hi": 0.668630776401797, "top3": 0.8876560332871013, "mrr": 0.760274887085045}
+{"name": "lightgbm|no_position", "top1": 0.6768377253814147, "lo": 0.6065284381651044, "hi": 0.7392060020635655, "top3": 0.8751733703190014, "mrr": 0.789003844233509}
+{"name": "lightgbm|no_length_position", "top1": 0.5251964863615349, "lo": 0.4601071632292567, "hi": 0.581306990881459, "top3": 0.8252427184466019, "mrr": 0.6899035095281872}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10157.61it/s]
+embedded in 297s
+tune short full 0.0001 0.1 dev 0.701 ep 16 31s
+tune short full 0.0001 0.3 dev 0.703 ep 33 63s
+tune short full 0.0003 0.1 dev 0.745 ep 25 48s
+tune short full 0.0003 0.3 dev 0.732 ep 28 54s
+tune short full 0.001 0.1 dev 0.761 ep 18 35s
+tune short full 0.001 0.3 dev 0.772 ep 18 35s
+tune short masked 0.0001 0.1 dev 0.692 ep 11 23s
+tune short masked 0.0001 0.3 dev 0.687 ep 21 44s
+tune short masked 0.0003 0.1 dev 0.750 ep 38 79s
+tune short masked 0.0003 0.3 dev 0.705 ep 15 31s
+tune short masked 0.001 0.1 dev 0.772 ep 18 38s
+tune short masked 0.001 0.3 dev 0.781 ep 21 44s
+tune short mlp 0.0001 0.1 dev 0.787 ep 39 71s
+tune short mlp 0.0001 0.3 dev 0.734 ep 27 49s
+tune short mlp 0.0003 0.1 dev 0.809 ep 28 49s
+tune short mlp 0.0003 0.3 dev 0.811 ep 33 59s
+tune short mlp 0.001 0.1 dev 0.807 ep 17 31s
+tune short mlp 0.001 0.3 dev 0.816 ep 28 51s
+tune long full 0.0001 0.1 dev 0.740 ep 27 52s
+tune long full 0.0001 0.3 dev 0.632 ep 9 17s
+tune long full 0.0003 0.1 dev 0.767 ep 21 41s
+tune long full 0.0003 0.3 dev 0.747 ep 18 35s
+tune long full 0.001 0.1 dev 0.796 ep 18 35s
+tune long full 0.001 0.3 dev 0.801 ep 22 43s
+tune long masked 0.0001 0.1 dev 0.712 ep 19 40s
+tune long masked 0.0001 0.3 dev 0.709 ep 32 68s
+tune long masked 0.0003 0.1 dev 0.723 ep 14 30s
+tune long masked 0.0003 0.3 dev 0.718 ep 11 23s
+tune long masked 0.001 0.1 dev 0.785 ep 11 23s
+tune long masked 0.001 0.3 dev 0.814 ep 21 44s
+tune long mlp 0.0001 0.1 dev 0.796 ep 28 49s
+tune long mlp 0.0001 0.3 dev 0.772 ep 32 57s
+tune long mlp 0.0003 0.1 dev 0.809 ep 16 22s
+tune long mlp 0.0003 0.3 dev 0.818 ep 38 57s
+tune long mlp 0.001 0.1 dev 0.834 ep 17 30s
+tune long mlp 0.001 0.3 dev 0.842 ep 25 45s
+chosen {('short', 'full'): (0.001, 0.3), ('short', 'masked'): (0.001, 0.3), ('short', 'mlp'): (0.001, 0.3), ('long', 'full'): (0.001, 0.3), ('long', 'masked'): (0.001, 0.3), ('long', 'mlp'): (0.001, 0.3)}
+{"name": "full|short|all", "top1": 0.7753120665742025, "lo": 0.7411996140377782, "hi": 0.8104832061988371, "top3": 0.955617198335645, "mrr": 0.867399225062193, "seed_sd": 0.012011448041393041, "ms_per_run": 0.10880176193230251}
+{"name": "masked|short|all", "top1": 0.7794729542302358, "lo": 0.7418865119632267, "hi": 0.8163579087957828, "top3": 0.9440591770688858, "mrr": 0.8673082285772993, "seed_sd": 0.024182518410766556, "ms_per_run": 0.11069985159116931}
+{"name": "mlp|short|all", "top1": 0.8146093388811836, "lo": 0.7807922697249547, "hi": 0.8477178517397882, "top3": 0.9648636153490523, "mrr": 0.890763749846315, "seed_sd": 0.013612974446912113, "ms_per_run": 0.08029867199577229}
+{"name": "full|long|all", "top1": 0.7799352750809061, "lo": 0.7430072823568353, "hi": 0.8176836634117269, "top3": 0.9496070272769301, "mrr": 0.8667003034721481, "seed_sd": 0.007638794101645076, "ms_per_run": 0.11375906067317798}
+{"name": "masked|long|all", "top1": 0.8099861303744799, "lo": 0.7764873999314705, "hi": 0.8453126590713471, "top3": 0.9477577438742486, "mrr": 0.8839090153127673, "seed_sd": 0.003669557990380845, "ms_per_run": 0.10902893747161287}
+{"name": "mlp|long|all", "top1": 0.840499306518724, "lo": 0.8082051400715784, "hi": 0.8754760486489316, "top3": 0.9616273693943596, "mrr": 0.9037987863577323, "seed_sd": 0.004160887656033285, "ms_per_run": 0.08947045727014209}
+{"name": "full|norm|all", "top1": 0.7628294036061026, "lo": 0.7234847026101838, "hi": 0.803441511496685, "top3": 0.9440591770688858, "mrr": 0.8566369663110301, "seed_sd": 0.001386962552011095, "ms_per_run": 0.10651865327352734}
+{"name": "masked|norm|all", "top1": 0.7461858529819695, "lo": 0.7040417526032178, "hi": 0.7874741575093441, "top3": 0.9288025889967637, "mrr": 0.842868314071504, "seed_sd": 0.02179782752496769, "ms_per_run": 0.1108991399827623}
+{"name": "mlp|norm|all", "top1": 0.841886269070735, "lo": 0.8118179659620232, "hi": 0.8769000904055662, "top3": 0.9537679149329634, "mrr": 0.9012064308527554, "seed_sd": 0.008661578361162823, "ms_per_run": 0.07845073511244466}
+{"name": "full|long|nostruct", "top1": 0.8146093388811835, "lo": 0.781059300438869, "hi": 0.8511844731490547, "top3": 0.9509939898289412, "mrr": 0.887111188498151, "seed_sd": 0.01527758820329015, "ms_per_run": 0.10684040261814014}
+{"name": "masked|long|nostruct", "top1": 0.7993527508090614, "lo": 0.763130317482972, "hi": 0.8352737822817913, "top3": 0.9449838187702266, "mrr": 0.8765697479269317, "seed_sd": 0.0056053424193167525, "ms_per_run": 0.10745678574081047}
+{"name": "mlp|long|nostruct", "top1": 0.8284789644012945, "lo": 0.7912332841086225, "hi": 0.8645837006346969, "top3": 0.9380490060101709, "mrr": 0.8919672419325679, "seed_sd": 0.002887192787054274, "ms_per_run": 0.07739796772964344}
+{"name": "full|norm|nostruct", "top1": 0.7979657882570504, "lo": 0.7606735856735856, "hi": 0.8378805076547065, "top3": 0.9385113268608414, "mrr": 0.87385147939729, "seed_sd": 0.014435963935271372, "ms_per_run": 0.1056555846307325}
+{"name": "masked|norm|nostruct", "top1": 0.7716134997688394, "lo": 0.7309482394594946, "hi": 0.8140359130352762, "top3": 0.9380490060101712, "mrr": 0.8594708561074719, "seed_sd": 0.007638794101645076, "ms_per_run": 0.10327746126313371}
+{"name": "mlp|norm|nostruct", "top1": 0.8141470180305131, "lo": 0.7762161362579773, "hi": 0.8575910744280087, "top3": 0.9426722145168747, "mrr": 0.8840845644916787, "seed_sd": 0.01467823196152338, "ms_per_run": 0.08751196382886768}
+                     a                     b    diff      lo      hi
+0       full|short|all      masked|short|all -0.0042 -0.0287  0.0222
+1       full|short|all         mlp|short|all -0.0393 -0.0620 -0.0179
+2       full|short|all           tfidf|short -0.1181 -0.1514 -0.0858
+3        mlp|short|all           tfidf|short -0.0788 -0.1158 -0.0440
+4       full|short|all          lightgbm|all  0.0166 -0.0255  0.0574
+5        full|long|all       masked|long|all -0.0301 -0.0476 -0.0108
+6        full|long|all          mlp|long|all -0.0606 -0.0819 -0.0402
+7        full|long|all            tfidf|long -0.1153 -0.1560 -0.0768
+8         mlp|long|all            tfidf|long -0.0548 -0.0883 -0.0179
+9        full|long|all          lightgbm|all  0.0213 -0.0152  0.0576
+10       full|norm|all       masked|norm|all  0.0166  0.0005  0.0330
+11       full|norm|all          mlp|norm|all -0.0791 -0.1032 -0.0555
+12       full|norm|all            tfidf|norm -0.1207 -0.1592 -0.0813
+13        mlp|norm|all            tfidf|norm -0.0416 -0.0696 -0.0102
+14       full|norm|all          lightgbm|all  0.0042 -0.0344  0.0423
+15  full|long|nostruct  masked|long|nostruct  0.0153  0.0000  0.0323
+16  full|long|nostruct     mlp|long|nostruct -0.0139 -0.0259 -0.0023
+17  full|norm|nostruct  masked|norm|nostruct  0.0264  0.0148  0.0403
+18  full|norm|nostruct     mlp|norm|nostruct -0.0162 -0.0304 -0.0025
+DONE
+exit 0

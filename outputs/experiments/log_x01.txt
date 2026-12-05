@@ -1,0 +1,47 @@
+=== 20:25 python -W ignore src/x01_experiments.py
+W1204 20:25:49.985000 66165 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+parts: {'fit': 3343, 'val': 721, 'dev': 608}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8445.35it/s]
+tune short full 0.0001 0.1 dev 0.707 ep 19 41s
+tune short full 0.0001 0.3 dev 0.661 ep 14 30s
+tune short full 0.0003 0.1 dev 0.748 ep 21 44s
+tune short full 0.0003 0.3 dev 0.722 ep 21 45s
+tune short full 0.001 0.1 dev 0.753 ep 10 21s
+tune short full 0.001 0.3 dev 0.752 ep 23 48s
+tune short masked 0.0001 0.1 dev 0.696 ep 26 61s
+tune short masked 0.0001 0.3 dev 0.625 ep 19 44s
+tune short masked 0.0003 0.1 dev 0.714 ep 15 34s
+tune short masked 0.0003 0.3 dev 0.691 ep 19 45s
+tune short masked 0.001 0.1 dev 0.778 ep 32 75s
+tune short masked 0.001 0.3 dev 0.758 ep 15 33s
+tune short mlp 0.0001 0.1 dev 0.755 ep 31 46s
+tune short mlp 0.0001 0.3 dev 0.742 ep 35 58s
+tune short mlp 0.0003 0.1 dev 0.803 ep 31 58s
+tune short mlp 0.0003 0.3 dev 0.780 ep 36 55s
+tune short mlp 0.001 0.1 dev 0.798 ep 19 30s
+tune short mlp 0.001 0.3 dev 0.794 ep 19 31s
+tune long full 0.0001 0.1 dev 0.712 ep 14 30s
+tune long full 0.0001 0.3 dev 0.655 ep 14 31s
+tune long full 0.0003 0.1 dev 0.766 ep 27 57s
+tune long full 0.0003 0.3 dev 0.734 ep 21 45s
+tune long full 0.001 0.1 dev 0.773 ep 11 22s
+tune long full 0.001 0.3 dev 0.789 ep 17 34s
+tune long masked 0.0001 0.1 dev 0.709 ep 19 42s
+tune long masked 0.0001 0.3 dev 0.632 ep 13 30s
+tune long masked 0.0003 0.1 dev 0.748 ep 19 45s
+tune long masked 0.0003 0.3 dev 0.747 ep 33 76s
+tune long masked 0.001 0.1 dev 0.781 ep 22 49s
+tune long masked 0.001 0.3 dev 0.781 ep 14 31s
+tune long mlp 0.0001 0.1 dev 0.785 ep 36 60s
+tune long mlp 0.0001 0.3 dev 0.747 ep 26 53s
+tune long mlp 0.0003 0.1 dev 0.794 ep 23 46s
+tune long mlp 0.0003 0.3 dev 0.786 ep 28 43s
+tune long mlp 0.001 0.1 dev 0.801 ep 16 23s
+tune long mlp 0.001 0.3 dev 0.819 ep 21 30s
+ text   mode     lr  drop  dev_top1  epochs
+ long    mlp 0.0010   0.3  0.819079      21
+short    mlp 0.0003   0.1  0.802632      31
+ long   full 0.0010   0.3  0.789474      17
+ long masked 0.0010   0.3  0.781250      14
+short masked 0.0010   0.1  0.777961      32
+short   full 0.0010   0.1  0.753289      10

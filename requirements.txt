@@ -1,0 +1,13 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+matplotlib
+tabulate
+tqdm
+huggingface_hub
+datasets
+torch
+sentence-transformers

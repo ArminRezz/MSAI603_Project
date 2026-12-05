@@ -1,0 +1,32 @@
+/Users/sampreeth/Desktop/MSAI603_Project/.venv/lib/python3.14/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/sampreeth/Desktop/MSAI603_Project/.venv/lib/python3.14/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/sampreeth/Desktop/MSAI603_Project/.venv/lib/python3.14/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+logreg C=0.01: val top-1 0.446
+logreg C=0.1: val top-1 0.489
+logreg C=1.0: val top-1 0.495
+logreg C=10.0: val top-1 0.497
+lightgbm leaves=15 iters=29: val top-1 0.699
+lightgbm leaves=31 iters=29: val top-1 0.710
+lightgbm leaves=63 iters=60: val top-1 0.699
+artifact probe (2s): {
+ "val": {
+  "auroc_all_steps": 0.9749681245212153,
+  "auroc_same_kind(action)": 0.974002444091213,
+  "auroc_by_framework": {
+   "alfagent": 1.0,
+   "smolagents": 0.96
+  }
+ },
+ "test": {
+  "auroc_all_steps": 0.9718219759326672,
+  "auroc_same_kind(action)": 0.9693295395292392,
+  "auroc_by_framework": {
+   "alfagent": 1.0,
+   "smolagents": 0.961
+  }
+ }
+}
+terms most indicative of the injected step: ['thought ll', 'll', 'thought to', 'df', 'thought since', 'so', 'reasoning', 'already', 'keeps', 'before', 'placement', 'repeating', 'loop repeating', 'reasoning repetitive', 'repetitive loop']

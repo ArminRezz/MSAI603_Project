@@ -1,0 +1,8 @@
+framework,raw_runs,joint_fault,label_valid,agent_match,agent_checked
+alfagent,311,0,1.0,,0
+dylan,152,2,1.0,1.0,150
+macnet,261,0,1.0,1.0,261
+magentic-one,811,0,1.0,1.0,811
+mathchat,920,0,1.0,1.0,920
+metagpt,81,0,1.0,1.0,81
+smolagents,3276,0,1.0,,0

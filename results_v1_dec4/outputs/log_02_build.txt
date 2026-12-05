@@ -1,0 +1,33 @@
+
+Label alignment (explicit rule per framework):
+              raw_runs  joint_fault  label_valid  agent_match  agent_checked
+framework                                                                   
+alfagent           311            0          1.0          NaN              0
+debate             445          204          1.0          1.0            241
+dylan              152            2          1.0          1.0            150
+macnet             261            0          1.0          1.0            261
+magentic-one       811            0          1.0          1.0            811
+mathchat           920            0          1.0          1.0            920
+metagpt             81            0          1.0          1.0             81
+smolagents        3276            0          1.0          NaN              0
+
+Kept 6,051 runs / 37,814 steps. Dropped: {'debate: several agents jointly at fault': 204, 'dylan: several agents jointly at fault': 2}
+# Dataset statistics (Who&When Pro, text split)
+
+- Raw rows: 6,257; usable runs: 6,051; steps: 37,814
+- Runs dropped: 206 {'debate: several agents jointly at fault': 204, 'dylan: several agents jointly at fault': 2}
+- Runs where the dataset accepts more than one step: 109
+- Frameworks (8): smolagents (3276), mathchat (920), magentic-one (811), alfagent (311), macnet (261), debate (241), dylan (150), metagpt (81)
+- Benchmarks: 16
+- Error modes: 14 distinct codes
+- Steps per run: median 4, mean 6.2, 90th pct 11, max 31
+- Decisive step relative position: median 0.83
+- Task groups: 2,408; runs per group: median 2, max 41 (groups with >1 run: 67%) -> why the split is grouped
+- Held-out frameworks: ['magentic-one', 'debate']; 5% of their runs share a task with training
+- Split sizes (runs): train 3,532, heldout_fw 1,052, test 746, val 721
+- Expected accuracy of a uniform random guess (test): 0.255
+
+## Label alignment per framework
+
+
+Wrote /Users/sampreeth/Desktop/MSAI603_Project/outputs/data_stats.md, /Users/sampreeth/Desktop/MSAI603_Project/outputs/figures/fig1_data.png, /Users/sampreeth/Desktop/MSAI603_Project/outputs/example_run.md

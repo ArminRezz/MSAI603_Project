@@ -1,0 +1,28 @@
+=== 21:50 python -W ignore src/s06_report.py --split heldout_fw
+# Results on the `heldout_fw` split (392 runs, 140 task groups)
+
+| model                     | family              | top-1 [95% CI]       |   seed sd |   top3 |   within1 |   mrr |
+|:--------------------------|:--------------------|:---------------------|----------:|-------:|----------:|------:|
+| Random step               | heuristic           | 22.6% [20.9%, 24.4%] |           |  0.673 |     0.489 | 0.469 |
+| First step                | heuristic           | 11.7% [9.1%, 14.4%]  |           |  0.638 |     0.202 | 0.36  |
+| Last step                 | heuristic           | 60.7% [55.2%, 66.7%] |           |  0.75  |     0.709 | 0.711 |
+| First tool error          | heuristic           | 56.4% [50.4%, 63.4%] |           |  0.732 |     0.691 | 0.676 |
+| Positional prior          | heuristic           | 59.9% [54.3%, 65.9%] |           |  0.802 |     0.713 | 0.717 |
+| Logistic regression       | per-step features   | 55.4% [49.6%, 61.6%] |           |  0.747 |     0.702 | 0.683 |
+| LightGBM LambdaRank       | per-step features   | 71.7% [66.1%, 77.6%] |           |  0.86  |     0.793 | 0.805 |
+| TF-IDF step text (LR)     | per-step text       | 79.8% [75.5%, 84.6%] |           |  0.918 |     0.858 | 0.863 |
+| Per-step MLP (no context) | per-step embeddings | 64.6% [58.3%, 70.9%] |     0.012 |  0.796 |     0.753 | 0.745 |
+| Hierarchical transformer  | whole-run context   | 58.9% [52.5%, 65.6%] |     0.023 |  0.795 |     0.701 | 0.713 |
+
+## Paired comparisons (same runs)
+
+| comparison                                            |   diff_top1 |   diff_ci_lo |   diff_ci_hi | only_first/second_right_s0   | mcnemar_p_s0   | only_first/second_right_s1   | mcnemar_p_s1   | only_first/second_right_s2   | mcnemar_p_s2   | only_first/second_right   | mcnemar_p   |
+|:------------------------------------------------------|------------:|-------------:|-------------:|:-----------------------------|:---------------|:-----------------------------|:---------------|:-----------------------------|:---------------|:--------------------------|:------------|
+| Hierarchical transformer vs Per-step MLP (no context) |     -0.057  |      -0.0922 |      -0.0252 | 18/35                        | 0.0270         | 20/46                        | 0.0019         | 17/41                        | 0.0022         |                           |             |
+| Hierarchical transformer vs LightGBM LambdaRank       |     -0.1276 |      -0.1667 |      -0.0899 | 22/62                        | <0.0001        | 17/75                        | <0.0001        | 13/65                        | <0.0001        |                           |             |
+| LightGBM LambdaRank vs Logistic regression            |      0.1633 |       0.1218 |       0.2056 |                              |                |                              |                |                              |                | 73/9                      | <0.0001     |
+| Logistic regression vs TF-IDF step text (LR)          |     -0.2449 |      -0.2907 |      -0.1985 |                              |                |                              |                |                              |                | 4/100                     | <0.0001     |
+| Hierarchical transformer vs TF-IDF step text (LR)     |     -0.2092 |      -0.2629 |      -0.1572 | 11/83                        | <0.0001        | 10/100                       | <0.0001        | 9/93                         | <0.0001        |                           |             |
+| Per-step MLP (no context) vs TF-IDF step text (LR)    |     -0.1522 |      -0.1994 |      -0.1111 | 5/60                         | <0.0001        | 4/68                         | <0.0001        | 5/65                         | <0.0001        |                           |             |
+
+Wrote /Users/sampreeth/Desktop/MSAI603_Project/outputs/results_heldout_fw.md and figures in /Users/sampreeth/Desktop/MSAI603_Project/outputs/figures

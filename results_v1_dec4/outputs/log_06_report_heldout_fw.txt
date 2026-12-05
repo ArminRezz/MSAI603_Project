@@ -1,0 +1,27 @@
+# Results on the `heldout_fw` split (1052 runs, 414 task groups)
+
+| model                     | family              | top-1 [95% CI]       |   seed sd |   top3 |   within1 |   mrr |
+|:--------------------------|:--------------------|:---------------------|----------:|-------:|----------:|------:|
+| Random step               | heuristic           | 20.9% [20.1%, 21.8%] |           |  0.624 |     0.486 | 0.451 |
+| First step                | heuristic           | 12.6% [10.3%, 14.9%] |           |  0.721 |     0.26  | 0.392 |
+| Last step                 | heuristic           | 43.2% [39.7%, 46.6%] |           |  0.564 |     0.516 | 0.572 |
+| First tool error          | heuristic           | 41.1% [37.5%, 44.5%] |           |  0.58  |     0.526 | 0.56  |
+| Positional prior          | heuristic           | 42.8% [39.3%, 46.5%] |           |  0.634 |     0.519 | 0.585 |
+| Logistic regression       | per-step features   | 37.0% [33.5%, 40.6%] |           |  0.536 |     0.491 | 0.525 |
+| LightGBM LambdaRank       | per-step features   | 39.9% [36.7%, 42.8%] |           |  0.794 |     0.556 | 0.619 |
+| TF-IDF step text (LR)     | per-step text       | 51.6% [48.3%, 54.8%] |           |  0.826 |     0.7   | 0.681 |
+| Per-step MLP (no context) | per-step embeddings | 24.6% [22.5%, 26.7%] |     0.143 |  0.62  |     0.428 | 0.469 |
+| Hierarchical transformer  | whole-run context   | 43.2% [40.0%, 46.6%] |     0.017 |  0.682 |     0.636 | 0.596 |
+
+## Paired comparisons (same runs)
+
+| comparison                                            |   diff_top1 |   diff_ci_lo |   diff_ci_hi | only_first/second_right_s0   | mcnemar_p_s0   | only_first/second_right_s1   | mcnemar_p_s1   | only_first/second_right_s2   | mcnemar_p_s2   | only_first/second_right   | mcnemar_p   |
+|:------------------------------------------------------|------------:|-------------:|-------------:|:-----------------------------|:---------------|:-----------------------------|:---------------|:-----------------------------|:---------------|:--------------------------|:------------|
+| Hierarchical transformer vs Per-step MLP (no context) |      0.1863 |       0.1632 |       0.2138 | 192/117                      | <0.0001        | 430/89                       | <0.0001        | 255/83                       | <0.0001        |                           |             |
+| Hierarchical transformer vs LightGBM LambdaRank       |      0.0326 |      -0.0061 |       0.0759 | 245/203                      | 0.0526         | 217/203                      | 0.5259         | 245/198                      | 0.0287         |                           |             |
+| LightGBM LambdaRank vs Logistic regression            |      0.0295 |      -0.0125 |       0.0699 |                              |                |                              |                |                              |                | 212/181                   | 0.1301      |
+| Logistic regression vs TF-IDF step text (LR)          |     -0.1464 |      -0.1959 |      -0.0979 |                              |                |                              |                |                              |                | 168/322                   | <0.0001     |
+| Hierarchical transformer vs TF-IDF step text (LR)     |     -0.0843 |      -0.1272 |      -0.041  | 201/282                      | 0.0003         | 172/281                      | <0.0001        | 199/275                      | 0.0006         |                           |             |
+| Per-step MLP (no context) vs TF-IDF step text (LR)    |     -0.2706 |      -0.309  |      -0.233  | 165/321                      | <0.0001        | 53/503                       | <0.0001        | 134/382                      | <0.0001        |                           |             |
+
+Wrote /Users/sampreeth/Desktop/MSAI603_Project/outputs/results_heldout_fw.md and figures in /Users/sampreeth/Desktop/MSAI603_Project/outputs/figures

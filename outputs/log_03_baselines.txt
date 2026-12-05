@@ -1,0 +1,42 @@
+=== 20:15 python -W ignore src/s03_baselines.py --probe-splits val test heldout_fw
+logreg C=0.01: val top-1 0.509
+logreg C=0.1: val top-1 0.513
+logreg C=1.0: val top-1 0.515
+logreg C=10.0: val top-1 0.516
+lightgbm leaves=15 iters=143: val top-1 0.775
+lightgbm leaves=31 iters=181: val top-1 0.784
+lightgbm leaves=63 iters=46: val top-1 0.773
+artifact probe (4s): {
+ "val": {
+  "auroc_all_steps": 0.9839071124740649,
+  "auroc_same_kind(action)": 0.991647937799915,
+  "auroc_by_framework": {
+   "alfagent": 1.0,
+   "dylan": 0.9,
+   "macnet": 0.884,
+   "mathchat": 0.986,
+   "metagpt": 0.632,
+   "smolagents": 0.977
+  }
+ },
+ "test": {
+  "auroc_all_steps": 0.9800810830276092,
+  "auroc_same_kind(action)": 0.9863783291600273,
+  "auroc_by_framework": {
+   "alfagent": 1.0,
+   "dylan": 0.858,
+   "macnet": 0.926,
+   "mathchat": 0.997,
+   "metagpt": 0.719,
+   "smolagents": 0.976
+  }
+ },
+ "heldout_fw": {
+  "auroc_all_steps": 0.9147512431368486,
+  "auroc_same_kind(agent)": 0.9147512431368486,
+  "auroc_by_framework": {
+   "magentic-one": 0.915
+  }
+ }
+}
+terms most indicative of the injected step: ['thought ll', 'that', 'df', 'boxed', 'thought to', 'thought since', 'since', 'll', 'the', 'since the', 'confident', 'yields', 'before', 'code web_search', 'am confident']
