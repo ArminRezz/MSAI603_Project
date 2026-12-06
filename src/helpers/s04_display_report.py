@@ -1,4 +1,4 @@
-"""Step 4. Saved scores → top-1 table, paired comparisons, and figures.
+"""Saved scores → top-1 table, paired comparisons, and figures.
 
 Called from src/write_top1_report.py.
 """
@@ -17,8 +17,7 @@ from helpers.s04_display_bootstrap import grouped_bootstrap
 from helpers.s03_models_scoring import eval_preds, gold_steps
 from shared_paths import FIT_DIR, LOGS_DIR, report_dir, scores_dir
 
-COLORS = {"heuristic": "#BAB0AC", "per-step features": "#4C78A8", "per-step text": "#72B7B2",
-          "one step at a time": "#F58518", "whole run": "#E45756"}
+COLORS = {"heuristic": "#BAB0AC", "per-step features": "#4C78A8", "per-step text": "#72B7B2"}
 
 
 def load_predictions(split):
@@ -45,18 +44,9 @@ def average_seed_frames(by_seed):
 
 
 def one_model_row(model_name, family, by_seed, runs, label):
-    """One table row: mean one-guess accuracy across seeds, and a grouped interval."""
+    """One table row: one-guess accuracy, and a grouped interval."""
     averaged = average_seed_frames(by_seed)
     low, high = grouped_bootstrap(averaged.top1, runs.loc[averaged.index, "group"])
-    if len(by_seed) > 1:
-        seed_means = [frame.top1.mean() for frame in by_seed.values()]
-        seed_sd = float(np.std(seed_means, ddof=1))
-    else:
-        seed_sd = np.nan
-    if set(by_seed.keys()) == {None}:
-        n_seeds = 0
-    else:
-        n_seeds = len(by_seed)
     row = {
         "model": label[model_name],
         "family": family,
@@ -64,11 +54,9 @@ def one_model_row(model_name, family, by_seed, runs, label):
         "top1": averaged.top1.mean(),
         "ci_lo": low,
         "ci_hi": high,
-        "seed_sd": seed_sd,
         "top3": averaged.top3.mean(),
         "within1": averaged.within1.mean(),
         "mrr": averaged.rr.mean(),
-        "seeds": n_seeds,
     }
     return averaged, row
 
@@ -107,14 +95,9 @@ def paired_comparisons(per_run, runs, label):
     McNemar counts runs only one of the two models got right. A seed with no file is skipped.
     """
     pairs = [
-        ("hierarchical_transformer", "per_step_mlp"),
-        ("hierarchical_transformer", "lightgbm_rank"),
-        ("hierarchical_transformer", "gbdt_pointwise"),
         ("lightgbm_rank", "logreg"),
         ("gbdt_pointwise", "logreg"),
         ("logreg", "tfidf_step"),
-        ("hierarchical_transformer", "tfidf_step"),
-        ("per_step_mlp", "tfidf_step"),
     ]
     rows = []
     for first_name, second_name in pairs:
@@ -162,7 +145,6 @@ def paired_comparisons(per_run, runs, label):
 
 REPORT_MODELS = [
     "position_prior", "logreg", "lightgbm_rank", "gbdt_pointwise", "tfidf_step",
-    "per_step_mlp", "hierarchical_transformer",
 ]
 LENGTH_BINS = [0, 5, 10, 20, 40, 10_000]
 LENGTH_LABELS = ["1-5", "6-10", "11-20", "21-40", "41+"]
@@ -274,40 +256,9 @@ def save_length_figure(by_length, split):
     fig.savefig(report_dir(split) / "by_length.png", dpi=160)
 
 
-def save_training_figure(per_run):
-    log_path = FIT_DIR / "neural_training_log.json"
-    if not log_path.exists() or not per_run:
-        return
-    log = json.loads(log_path.read_text())
-    fig, ax = plt.subplots(figsize=(6.5, 3.2))
-    for record in log["runs"]:
-        history = pd.DataFrame(record["history"])
-        if "validation_top1" in history.columns:
-            y_column = "validation_top1"
-        else:
-            y_column = "val_top1"
-        whole_run = record["model"] in ("hierarchical_transformer", "transformer")
-        if whole_run:
-            shown = "Hierarchical transformer"
-            color = "#E45756"
-        else:
-            shown = "Per-step MLP"
-            color = "#F58518"
-        if record["seed"] == 0:
-            legend = f"{shown} (seed {record['seed']})"
-        else:
-            legend = None
-        ax.plot(history.epoch, history[y_column], color=color, alpha=0.8, label=legend)
-    ax.set(xlabel="epoch", ylabel="validation top-1", title="Training curves (3 seeds each)")
-    ax.legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(FIT_DIR / "training_curves.png", dpi=160)
-
-
-def save_figures(results, by_length, per_run, split, n_runs):
+def save_figures(results, by_length, split, n_runs):
     save_accuracy_figure(results, split, n_runs)
     save_length_figure(by_length, split)
-    save_training_figure(per_run)
 
 
 def _format_p_value(value):
@@ -319,12 +270,6 @@ def _format_p_value(value):
 
 
 def _format_three_decimals(value):
-    return f"{value:.3f}"
-
-
-def _format_seed_sd(value):
-    if np.isnan(value):
-        return ""
     return f"{value:.3f}"
 
 
@@ -346,8 +291,7 @@ def _pretty(results):
     formatted["top-1 [95% CI]"] = intervals
     for column in ["top3", "within1", "mrr"]:
         formatted[column] = formatted[column].map(_format_three_decimals)
-    formatted["seed sd"] = results.seed_sd.map(_format_seed_sd)
-    columns = ["model", "family", "top-1 [95% CI]", "seed sd", "top3", "within1", "mrr"]
+    columns = ["model", "family", "top-1 [95% CI]", "top3", "within1", "mrr"]
     return formatted[columns].to_markdown(index=False)
 
 

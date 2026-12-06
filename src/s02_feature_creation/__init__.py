@@ -1,1 +1,1 @@
-"""Step 2. Features from Native rows. The file number matches the model in s03_models."""
+"""Features from Native rows. The fit scripts import these. Nothing here is run on its own."""

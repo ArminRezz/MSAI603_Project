@@ -1,4 +1,4 @@
-"""Step 3. TF-IDF then logistic regression. One training row is one Native step. Target: label.
+"""TF-IDF then logistic regression. One training row is one Native step. Target: label.
 
 Reads: Who&When Pro Native runs.pkl and steps.pkl.
 Features: words and word pairs from the step text. The word list is fit on train.

@@ -1,4 +1,4 @@
-"""Step 2. 52 columns for logistic regression, from a Native step row.
+"""52 columns for logistic regression, from a Native step row.
 
 12 step fields, 30 agent columns, 10 kind columns. Vocabularies come from train only.
 LightGBM uses the same columns through s03_step_facts.py.

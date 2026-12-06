@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Further test. Not step 5, and not a second dataset.
+# Further test. Not the test split, and not a second dataset.
 # magentic-one is one value of the framework column: the agent system that wrote the log.
 # It is one of the eight in Who&When Pro.
-# Step 1 cut its tasks in half. This table is the half step 3 never used to fit.
-# Step 3 already saved the scores. This only writes the table.
+# Data in cut its tasks in half. This table is the half the fit never used.
+# The fit already saved the scores. This only writes the table.
 #
 #   bash run_heldout_framework.sh
 set -euo pipefail
@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 PY=${PY:-python}
 
 if [[ ! -d outputs/03_fit/scores/heldout_framework ]] || [[ -z "$(ls -A outputs/03_fit/scores/heldout_framework/*.pkl 2>/dev/null)" ]]; then
-  echo "Run steps 1–3 first (bash run_all.sh). The held-out scores are saved during fit."
+  echo "Run the fit first (bash run_all.sh). The held-out scores are saved during fit."
   exit 1
 fi
 

@@ -1,4 +1,4 @@
-"""Step 3. Logistic regression. One training row is one Native step. Target: label.
+"""Logistic regression. One training row is one Native step. Target: label.
 
 Reads: Who&When Pro Native runs.pkl and steps.pkl.
 Features: 52 columns from s02_step_facts.py.

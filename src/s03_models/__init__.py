@@ -1,4 +1,4 @@
-"""Step 3. Fit. The file number matches the feature file in s02_feature_creation.
+"""Fit. Each script builds its own features from the Native tables.
 
-s05 and s06 share helpers/s03_models_neural.py.
+s01 rules, s02 logistic regression, s03 LightGBM, s04 TF-IDF.
 """

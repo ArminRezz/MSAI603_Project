@@ -24,7 +24,7 @@ One row per failed attempt. `run_id` is the index.
 | Identity | `framework` | the agent system that wrote the log. `framework` and agent system are the same thing. Values look like `magentic-one`, `alfagent`, `dylan`. |
 | Identity | `benchmark` | which benchmark the question came from |
 | Identity | `group` | task group. Near-copy questions share a group and stay in one split |
-| Answer | `label_idx` | the step number that is the answer. Target for the two neural nets |
+| Answer | `label_idx` | the step number that is the answer |
 | Answer | `gold_idx` | those step numbers again, as a list. Usually one number |
 | Split | `split` | `train`, `validation`, `test`, or `heldout_framework`. `heldout_framework` is half of magentic-one, one agent system in this same Who&When Pro table. |
 | Raw label, kept on the row | `gt_step` | the answer step as written in the Raw log |
@@ -38,22 +38,21 @@ One row per step. `run_id` is a column.
 | Job | Column | What it holds | Who reads it |
 |---|---|---|---|
 | Link | `run_id` | which attempt this step belongs to | every setup |
-| Link | `idx` | step number inside that attempt, starting at 0 | rules, logistic regression, LightGBM. The neural nets use it as the position id |
+| Link | `idx` | step number inside that attempt, starting at 0 | rules, logistic regression, LightGBM |
 | Link | `step_id` | the step's own coordinate in the Raw log | the data summary |
 | Answer | `label` | 1 on the answer step, 0 on the others. Same fact as `label_idx` | logistic regression, LightGBM, TF-IDF |
 | Text | `text` | the step text | TF-IDF |
-| Text | `etext` | a shorter copy of the step text | the sentence vectors |
-| Text | `agent` | who acted | logistic regression, LightGBM, the sentence vectors, the neural nets |
-| Text | `kind` | what kind of step | logistic regression, LightGBM, the sentence vectors, the neural nets |
-| Feature number | `T` | how many steps in the attempt | logistic regression, LightGBM, the neural nets, as `log_T` |
-| Feature number | `rel_pos` | where this step sits, from 0 to 1 | rules, logistic regression, LightGBM, the neural nets |
-| Feature number | `err_field` | the log already has an error field | rules, logistic regression, LightGBM, the neural nets |
-| Feature number | `err_text` | the step text contains an error word | rules, logistic regression, LightGBM, the neural nets |
-| Feature number | `is_final` | marked as a final answer | logistic regression, LightGBM, the neural nets |
-| Feature number | `has_code` | the step has code | logistic regression, LightGBM, the neural nets |
-| Feature number | `n_chars` | length of `text` | logistic regression, LightGBM, the neural nets, as `log_chars` |
-| Feature number | `overlap` | word overlap with the question | logistic regression, LightGBM, the neural nets |
-| Feature number | `handoff` | the agent changed from the previous step | logistic regression, LightGBM, the neural nets |
+| Text | `agent` | who acted | logistic regression, LightGBM |
+| Text | `kind` | what kind of step | logistic regression, LightGBM |
+| Feature number | `T` | how many steps in the attempt | logistic regression, LightGBM, as `log_T` |
+| Feature number | `rel_pos` | where this step sits, from 0 to 1 | rules, logistic regression, LightGBM |
+| Feature number | `err_field` | the log already has an error field | rules, logistic regression, LightGBM |
+| Feature number | `err_text` | the step text contains an error word | rules, logistic regression, LightGBM |
+| Feature number | `is_final` | marked as a final answer | logistic regression, LightGBM |
+| Feature number | `has_code` | the step has code | logistic regression, LightGBM |
+| Feature number | `n_chars` | length of `text` | logistic regression, LightGBM, as `log_chars` |
+| Feature number | `overlap` | word overlap with the question | logistic regression, LightGBM |
+| Feature number | `handoff` | the agent changed from the previous step | logistic regression, LightGBM |
 | Copied from the run | `split` | so a step can be filtered without joining | every fit script |
 | Copied from the run | `framework` | copied from the matching run row | the report |
 | Copied from the run | `group` | copied from the matching run row | the report |

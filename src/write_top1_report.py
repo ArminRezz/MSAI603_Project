@@ -26,13 +26,11 @@ from shared_paths import PRO_RUNS, WHO_RUNS, report_dir
 LADDER = [("random", "heuristic"), ("first_step", "heuristic"), ("last_step", "heuristic"),
           ("first_error", "heuristic"), ("position_prior", "heuristic"),
           ("logreg", "per-step features"), ("gbdt_pointwise", "per-step features"),
-          ("lightgbm_rank", "per-step features"), ("tfidf_step", "per-step text"),
-          ("per_step_mlp", "one step at a time"), ("hierarchical_transformer", "whole run")]
+          ("lightgbm_rank", "per-step features"), ("tfidf_step", "per-step text")]
 LABEL = {"random": "Random step", "first_step": "First step", "last_step": "Last step",
          "first_error": "First tool error", "position_prior": "Positional prior",
          "logreg": "Logistic regression", "gbdt_pointwise": "GBDT (pointwise)",
-         "lightgbm_rank": "LightGBM LambdaRank", "tfidf_step": "TF-IDF",
-         "per_step_mlp": "Per-step MLP", "hierarchical_transformer": "Hierarchical transformer"}
+         "lightgbm_rank": "LightGBM LambdaRank", "tfidf_step": "TF-IDF"}
 
 
 def main():
@@ -60,7 +58,7 @@ def main():
     tests = paired_comparisons(per_run, runs, LABEL)
     # By framework, by run length, and how far a wrong guess sits from the label.
     by_framework, by_length, symptoms = breakdowns(preds, per_run, runs, LABEL)
-    save_figures(res, by_length, per_run, a.split, len(runs))
+    save_figures(res, by_length, a.split, len(runs))
     write_report(res, tests, by_framework, by_length, symptoms, runs, a.split, allres)
 
 

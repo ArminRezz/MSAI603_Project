@@ -1,4 +1,4 @@
-"""Step 2. Same 52 columns as s02_step_facts.py, for LightGBM.
+"""Same 52 columns as s02_step_facts.py, for LightGBM.
 
 This file only re-exports that function, so the two models cannot be given different columns.
 """

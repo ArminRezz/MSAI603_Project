@@ -1,4 +1,4 @@
-"""Step 3. Five scores. Not trained.
+"""Five scores. Not trained.
 
 Reads: Who&When Pro Native runs.pkl and steps.pkl.
 Uses: idx, rel_pos, err_field, err_text.

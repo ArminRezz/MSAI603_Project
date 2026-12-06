@@ -1,4 +1,4 @@
-"""Step 3. LightGBM ranker. One training row is one Native step. Target: label.
+"""LightGBM ranker. One training row is one Native step. Target: label.
 
 Reads: Who&When Pro Native runs.pkl and steps.pkl.
 Features: the same 52 columns as logistic regression.

@@ -281,7 +281,6 @@ def one_step_row(run_id, index, step_count, coord, entry, query_words, previous_
         "agent": agent,
         "kind": kind,
         "text": text,
-        "etext": step_text(entry, max_field=350),
         "err_field": err_field(entry),
         "err_text": err_text(entry),
         "is_final": int(bool(entry.get("is_final_answer"))),

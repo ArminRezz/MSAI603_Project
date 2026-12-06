@@ -1,9 +1,7 @@
 """Who&When Raw parquet → Native rows, then scores. Called from experiment_who_and_when/run.py. Does not fit.
 
     data_in            Raw parquet → Native runs.pkl and steps.pkl
-    sentence_vectors   sentence_vectors.npz, same frozen encoder as Pro
     score_fitted       rules, logistic regression, LightGBM, TF-IDF
-    score_neural       per-step MLP and hierarchical transformer
 
 Raw: Kevin355/Who_and_When, Hand-Crafted.parquet and Algorithm-Generated.parquet.
 Each file has history, question, mistake_agent, mistake_step.
@@ -15,9 +13,8 @@ import re
 import numpy as np
 import pandas as pd
 
-from helpers.s03_models_encode import embed_text, pick_device
 from helpers.s03_models_tables import load_runs_steps, save_preds
-from shared_paths import SAVED_MODELS, WHO_SENTENCE_VECTORS, WHO_RUNS, WHO_STEPS, PRO_RUNS
+from shared_paths import SAVED_MODELS, WHO_RUNS, WHO_STEPS, PRO_RUNS
 
 REPO = "Kevin355/Who_and_When"
 REV = "59b9fcba1aaed7bbf206b5f4d3c68b8face2f49c"
@@ -190,35 +187,6 @@ def load():
     return runs, steps
 
 
-def sentence_vectors():
-    # Same frozen encoder as the Pro run. Writes sentence_vectors.npz for this dataset only.
-    from sentence_transformers import SentenceTransformer
-
-    runs, steps = load()
-    encoder = SentenceTransformer(
-        "sentence-transformers/all-MiniLM-L6-v2", device=str(pick_device()),
-    )
-    step_strings = embed_text(steps)
-    step_vectors = encoder.encode(
-        step_strings, batch_size=128, normalize_embeddings=True, convert_to_numpy=True,
-    ).astype(np.float16)
-
-    questions = runs["query"].str.slice(0, 3000).tolist()
-    question_vectors = encoder.encode(
-        questions, batch_size=128, normalize_embeddings=True, convert_to_numpy=True,
-    ).astype(np.float16)
-
-    np.savez(
-        WHO_SENTENCE_VECTORS,
-        step_emb=step_vectors,
-        step_run=steps["run_id"].to_numpy().astype(str),
-        step_idx=steps["idx"].to_numpy(),
-        task_emb=question_vectors,
-        task_run=runs.index.to_numpy().astype(str),
-    )
-    print("embedded", step_vectors.shape, question_vectors.shape)
-
-
 def score_rules(steps, fitted):
     from s03_models.s01_rules import heuristic_scores
     for name, scores in heuristic_scores(steps, fitted["position_density"]).items():
@@ -257,38 +225,3 @@ def score_fitted():
     score_one_saved_model(steps, fitted["tree_name"], tree_scores)
     score_one_saved_model(steps, "tfidf_step", word_scores)
     print("saved feature-model predictions for", len(runs), "runs (not scored)")
-
-
-def score_neural():
-    # Per-step MLP and hierarchical transformer, one checkpoint per seed. Nothing is fit.
-    import helpers.s03_models_neural as neural
-
-    runs, steps = load()
-    saved = np.load(WHO_SENTENCE_VECTORS)
-    same_run = steps["run_id"].to_numpy().astype(str) == saved["step_run"]
-    same_index = steps["idx"].to_numpy() == saved["step_idx"]
-    assert same_run.all() and same_index.all()
-
-    step_vectors = saved["step_emb"].astype(np.float32)
-    question_vectors = {}
-    for run_id, vector in zip(saved["task_run"], saved["task_emb"].astype(np.float32)):
-        question_vectors[run_id] = vector
-
-    device = pick_device()
-    checkpoints = sorted(SAVED_MODELS.glob("*_s[0-9].pt"))
-    for path in checkpoints:
-        network, checkpoint = neural.load_model(path, device)
-        # A position past the longest training run has no trained embedding. Use the last trained one.
-        items_by_run = neural.make_items(
-            runs, steps, step_vectors, question_vectors,
-            checkpoint["agents"], checkpoint["kinds"],
-            max_pos=checkpoint["max_train_pos"],
-        )
-        items = list(items_by_run.values())
-        scores = neural.predict(network, items, device)
-        assert len(scores) == len(runs)
-        for vector in scores.values():
-            assert np.isfinite(vector).all()
-        name = f"{checkpoint['name']}_s{checkpoint['seed']}"
-        save_preds(name, "who_and_when", scores)
-        print("saved", path.stem, "max trained position", checkpoint["max_train_pos"])

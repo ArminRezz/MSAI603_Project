@@ -2,7 +2,7 @@
 
 The step scripts stay short. The longer work lives in `src/helpers/`. The prefix is the pipeline step, so the files sit together in the folder.
 
-There is no step-2 helper. Step 2 is `src/s02_feature_creation/`.
+Feature code lives in `src/s02_feature_creation/`. The fit scripts import it. There is no helper for that.
 
 ## Step 1. Data in
 
@@ -46,9 +46,9 @@ Written at the end of step 1. It does not change the pickle files.
 - `write_length_figure` writes `outputs/01_data_in/run_lengths.png`
 - `write_example_run` writes `outputs/01_data_in/example_run.md`
 
-## Step 3. Fit
+## Fit
 
-Called from the six scripts in `src/s03_models/`. The experiment calls the same scoring and encoding functions when it applies the saved weights.
+Called from the four scripts in `src/s03_models/`. The experiment calls the same scoring functions when it applies the saved weights.
 
 ### `s03_models_tables.py`
 
@@ -58,35 +58,13 @@ Called from the six scripts in `src/s03_models/`. The experiment calls the same 
 - `save_preds` writes `outputs/03_fit/scores/<split>/<name>.pkl`
 - `save_fitted` adds the fitted weights to `data/models/feature_models.pkl`
 
-### `s03_models_encode.py`
-
-Used by step 2 as well, when the sentence vectors are built.
-
-- `pick_device` chooses the machine the encoder or the neural nets run on
-- `embed_text` is the string for one step: `agent | kind | etext`
-
 ### `s03_models_scoring.py`
 
 - `gold_steps` is the step index that counts as correct, usually `label_idx`
 - `rank_stats` is top-1, top-3, within one step, and reciprocal rank for one run. Ties are broken at random, and the expected value is returned
 - `eval_preds` does that for every run
 
-### `s03_models_neural.py`
-
-The training loop for `s05_per_step_mlp.py` and `s06_hierarchical_transformer.py`. The target is `label_idx`.
-
-- `prepare` lines the sentence vectors up with `steps.pkl`
-- `vocab` is the agent names and step kinds counted on train
-- `make_items` is one dict per run: the 782 numbers
-- `collate` pads a batch out to the longest run
-- `Attributor` is the network. `context` false is the per-step MLP. `context` true is the hierarchical transformer
-- `train_epoch` is one pass over the training runs
-- `train_one` fits one seed and stops when validation top-1 stops improving
-- `save_checkpoint` writes `data/models/<name>_s<seed>.pt`
-- `save_scores_for_each_split` writes the score files for validation, test, and the magentic-one half
-- `predict` and `load_model` are what the Who&When score step calls. Nothing is fit there
-
-## Step 4 and step 5. The report
+## The report
 
 Called from `src/write_top1_report.py`. The same code writes the validation table, the test table, the magentic-one half, and the Who&When table.
 
@@ -97,8 +75,8 @@ Called from `src/write_top1_report.py`. The same code writes the validation tabl
 ### `s04_display_report.py`
 
 - `load_predictions` reads `outputs/03_fit/scores/<split>/<model>.pkl`
-- `score_models` is the top-1 table. `one_model_row` is one line of it. `average_seed_frames` averages the seeds
-- `paired_comparisons` is two models on the same runs. `run_was_correct` is whether that seed's guess was right
+- `score_models` is the top-1 table. `one_model_row` is one line of it
+- `paired_comparisons` is two models on the same runs. `run_was_correct` is whether that model's guess was right
 - `top1_by_framework`, `top1_by_length`, and `where_wrong_guesses_land` are the three breakdowns. `breakdowns` calls all three
-- `save_accuracy_figure` writes `accuracy.png` in the report folder. `save_length_figure` writes `by_length.png` there. `save_training_figure` writes `outputs/03_fit/training_curves.png`
+- `save_accuracy_figure` writes `accuracy.png` in the report folder. `save_length_figure` writes `by_length.png` there
 - `write_report` writes `results.md` in the report folder for that split

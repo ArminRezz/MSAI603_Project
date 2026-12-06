@@ -6,7 +6,4 @@ scikit-learn
 lightgbm
 matplotlib
 tabulate
-tqdm
 huggingface_hub
-torch
-sentence-transformers
