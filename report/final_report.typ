@@ -85,7 +85,7 @@
 
 A team of agents tries a task, writes a log, and fails. We wanted to know if we could point at the step that caused the failure.
 
-The guess counts only if it is the step the dataset marks. One log, one guess. The tables also record whether the marked step was among the three highest scores, or next to the guess.
+The guess counts only if it is the step the dataset marks. One log, one guess. The tables below report that share.
 
 = The data
 
