@@ -1,0 +1,316 @@
+
+--- s01_data_in/s02_download_whowhen_pro.py 
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  downloaded data/text.jsonl
+Saved 6,257 runs, still one row per run, to /Users/arminrez/Downloads/MSAI603_from_github/data/whowhen_pro/downloaded_runs.pkl
+framework
+smolagents      3276
+mathchat         920
+magentic-one     811
+debate           445
+alfagent         311
+macnet           261
+dylan            152
+metagpt           81
+  alfagent       gt={"agent":null,"step":6,"mode":"A.4"}  step keys by kind: user: ['content', 'kind']; action: ['action', 'is_final_answer', 'kind', 'observation', 'reasoning', 'step_number']
+  debate         gt={"agents":["agent_1"],"round":0,"mode":"R.4"}  step keys by kind: user: ['content', 'kind']; round: ['kind', 'round', 'turns']; final_answer: ['content', 'kind']
+  dylan          gt={"agents":["agent_3"],"round":1,"mode":"R.1"}  step keys by kind: user: ['content', 'kind']; round: ['kind', 'round', 'turns']; final_answer: ['content', 'kind']
+  macnet         gt={"agent":"node_0","round":0,"position":0,"mode":"R.4"}  step keys by kind: user: ['content', 'kind']; None: ['agent_id', 'is_injected', 'is_replayed', 'output', 'role', 'stage']; final_answer: ['content', 'kind']
+  magentic-one   gt={"agent":"coder","step":"7.1","mode":"R.1"}  step keys by kind: user: ['content', 'kind']; agent: ['agent', 'injection_via', 'kind', 'ledger', 'output', 'phase', 'position', 'role', 'round', 'tool_actions']
+  mathchat       gt={"agent":"assistant","round":1,"position":1,"mode":"R.4"}  step keys by kind: user: ['content', 'kind']; None: ['agent_id', 'is_injected', 'is_replayed', 'output', 'position', 'role', 'round']; final_answer: ['content', 'kind']
+  metagpt        gt={"agent":"architect","stage":0,"mode":"R.4"}  step keys by kind: user: ['content', 'kind']; None: ['agent_id', 'is_injected', 'is_replayed', 'output', 'role', 'stage']; final_answer: ['content', 'kind']
+  smolagents     gt={"agent":null,"step":2,"mode":"A.3"}  step keys by kind: user: ['content', 'kind']; action: ['code', 'error', 'is_final_answer', 'kind', 'observation', 'observation_images', 'reasoning', 'step_number']
+
+--- s01_data_in/s03_build_steps.py --heldout --drop debate --half-heldout magentic-one
+
+Label alignment (explicit rule per framework):
+              raw_runs  joint_fault  label_valid  agent_match  agent_checked
+framework                                                                   
+alfagent           311            0          1.0          NaN              0
+dylan              152            2          1.0          1.0            150
+macnet             261            0          1.0          1.0            261
+magentic-one       811            0          1.0          1.0            811
+mathchat           920            0          1.0          1.0            920
+metagpt             81            0          1.0          1.0             81
+smolagents        3276            0          1.0          NaN              0
+
+Kept 5,810 runs / 36,368 steps. Dropped: {'debate: framework dropped': 445, 'dylan: several agents jointly at fault': 2}
+# Dataset statistics (Who&When Pro, text split)
+
+- Raw rows: 6,257; usable runs: 5,810; steps: 36,368
+- Runs dropped: 447 {'debate: framework dropped': 445, 'dylan: several agents jointly at fault': 2}
+- Runs where the dataset accepts more than one step: 109
+- Frameworks (7): smolagents (3276), mathchat (920), magentic-one (811), alfagent (311), macnet (261), dylan (150), metagpt (81)
+- Benchmarks: 16
+- Error modes: 14 distinct codes
+- Steps per run: median 4, mean 6.3, 90th pct 11, max 31
+- Decisive step relative position: median 0.90
+- Task groups: 2,302; runs per group: median 2, max 41 (groups with >1 run: 68%) -> why the split is grouped
+- Held-out frameworks: ['magentic-one'] (split 50/50 by task with train: ['magentic-one']); 0% of held-out runs share a task with training
+- Frameworks dropped by choice: ['debate']
+- Split sizes (runs): train 3,951, test 746, validation 721, heldout_framework 392
+- Expected accuracy of a uniform random guess (test): 0.255
+
+Wrote /Users/arminrez/Downloads/MSAI603_from_github/outputs/01_data_in/dataset_stats.md, /Users/arminrez/Downloads/MSAI603_from_github/outputs/01_data_in/run_lengths.png, /Users/arminrez/Downloads/MSAI603_from_github/outputs/01_data_in/example_run.md
+
+--- s02_feature_creation/s05_sentence_vectors.py 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 22424.78it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Encoder sentence-transformers/all-MiniLM-L6-v2 on mps; max_seq_length=256
+Batches:   0%|          | 0/285 [00:00<?, ?it/s]Batches:   0%|          | 1/285 [00:00<02:28,  1.91it/s]Batches:   1%|          | 2/285 [00:00<02:08,  2.21it/s]Batches:   1%|          | 3/285 [00:01<02:01,  2.32it/s]Batches:   1%|▏         | 4/285 [00:01<01:56,  2.42it/s]Batches:   2%|▏         | 5/285 [00:02<01:53,  2.47it/s]Batches:   2%|▏         | 6/285 [00:02<01:51,  2.51it/s]Batches:   2%|▏         | 7/285 [00:02<01:50,  2.52it/s]Batches:   3%|▎         | 8/285 [00:03<01:49,  2.52it/s]Batches:   3%|▎         | 9/285 [00:03<01:48,  2.54it/s]Batches:   4%|▎         | 10/285 [00:04<01:48,  2.53it/s]Batches:   4%|▍         | 11/285 [00:04<01:48,  2.53it/s]Batches:   4%|▍         | 12/285 [00:04<01:47,  2.54it/s]Batches:   5%|▍         | 13/285 [00:05<01:46,  2.55it/s]Batches:   5%|▍         | 14/285 [00:05<01:46,  2.55it/s]Batches:   5%|▌         | 15/285 [00:06<01:45,  2.56it/s]Batches:   6%|▌         | 16/285 [00:06<01:44,  2.57it/s]Batches:   6%|▌         | 17/285 [00:06<01:44,  2.57it/s]Batches:   6%|▋         | 18/285 [00:07<01:43,  2.58it/s]Batches:   7%|▋         | 19/285 [00:07<01:43,  2.57it/s]Batches:   7%|▋         | 20/285 [00:07<01:43,  2.56it/s]Batches:   7%|▋         | 21/285 [00:08<01:43,  2.54it/s]Batches:   8%|▊         | 22/285 [00:08<01:44,  2.51it/s]Batches:   8%|▊         | 23/285 [00:09<01:44,  2.51it/s]Batches:   8%|▊         | 24/285 [00:09<01:43,  2.52it/s]Batches:   9%|▉         | 25/285 [00:09<01:43,  2.52it/s]Batches:   9%|▉         | 26/285 [00:10<01:42,  2.52it/s]Batches:   9%|▉         | 27/285 [00:10<01:41,  2.55it/s]Batches:  10%|▉         | 28/285 [00:11<01:41,  2.53it/s]Batches:  10%|█         | 29/285 [00:11<01:41,  2.53it/s]Batches:  11%|█         | 30/285 [00:11<01:39,  2.56it/s]Batches:  11%|█         | 31/285 [00:12<01:38,  2.58it/s]Batches:  11%|█         | 32/285 [00:12<01:38,  2.58it/s]Batches:  12%|█▏        | 33/285 [00:13<01:37,  2.59it/s]Batches:  12%|█▏        | 34/285 [00:13<01:37,  2.58it/s]Batches:  12%|█▏        | 35/285 [00:13<01:36,  2.59it/s]Batches:  13%|█▎        | 36/285 [00:14<01:36,  2.58it/s]Batches:  13%|█▎        | 37/285 [00:14<01:36,  2.56it/s]Batches:  13%|█▎        | 38/285 [00:15<01:35,  2.58it/s]Batches:  14%|█▎        | 39/285 [00:15<01:34,  2.60it/s]Batches:  14%|█▍        | 40/285 [00:15<01:34,  2.59it/s]Batches:  14%|█▍        | 41/285 [00:16<01:34,  2.57it/s]Batches:  15%|█▍        | 42/285 [00:16<01:35,  2.56it/s]Batches:  15%|█▌        | 43/285 [00:17<01:38,  2.47it/s]Batches:  15%|█▌        | 44/285 [00:17<01:35,  2.52it/s]Batches:  16%|█▌        | 45/285 [00:17<01:35,  2.53it/s]Batches:  16%|█▌        | 46/285 [00:18<01:33,  2.55it/s]Batches:  16%|█▋        | 47/285 [00:18<01:32,  2.57it/s]Batches:  17%|█▋        | 48/285 [00:18<01:32,  2.57it/s]Batches:  17%|█▋        | 49/285 [00:19<01:30,  2.59it/s]Batches:  18%|█▊        | 50/285 [00:19<01:30,  2.60it/s]Batches:  18%|█▊        | 51/285 [00:20<01:30,  2.59it/s]Batches:  18%|█▊        | 52/285 [00:20<01:30,  2.59it/s]Batches:  19%|█▊        | 53/285 [00:20<01:29,  2.59it/s]Batches:  19%|█▉        | 54/285 [00:21<01:29,  2.57it/s]Batches:  19%|█▉        | 55/285 [00:21<01:29,  2.58it/s]Batches:  20%|█▉        | 56/285 [00:22<01:29,  2.57it/s]Batches:  20%|██        | 57/285 [00:22<01:27,  2.60it/s]Batches:  20%|██        | 58/285 [00:22<01:27,  2.60it/s]Batches:  21%|██        | 59/285 [00:23<01:26,  2.61it/s]Batches:  21%|██        | 60/285 [00:23<01:26,  2.60it/s]Batches:  21%|██▏       | 61/285 [00:23<01:25,  2.61it/s]Batches:  22%|██▏       | 62/285 [00:24<01:26,  2.57it/s]Batches:  22%|██▏       | 63/285 [00:24<01:25,  2.59it/s]Batches:  22%|██▏       | 64/285 [00:25<01:24,  2.61it/s]Batches:  23%|██▎       | 65/285 [00:25<01:23,  2.63it/s]Batches:  23%|██▎       | 66/285 [00:25<01:23,  2.63it/s]Batches:  24%|██▎       | 67/285 [00:26<01:22,  2.64it/s]Batches:  24%|██▍       | 68/285 [00:26<01:22,  2.64it/s]Batches:  24%|██▍       | 69/285 [00:26<01:21,  2.65it/s]Batches:  25%|██▍       | 70/285 [00:27<01:20,  2.67it/s]Batches:  25%|██▍       | 71/285 [00:27<01:20,  2.67it/s]Batches:  25%|██▌       | 72/285 [00:28<01:19,  2.67it/s]Batches:  26%|██▌       | 73/285 [00:28<01:18,  2.69it/s]Batches:  26%|██▌       | 74/285 [00:28<01:18,  2.69it/s]Batches:  26%|██▋       | 75/285 [00:29<01:18,  2.68it/s]Batches:  27%|██▋       | 76/285 [00:29<01:17,  2.70it/s]Batches:  27%|██▋       | 77/285 [00:29<01:17,  2.70it/s]Batches:  27%|██▋       | 78/285 [00:30<01:16,  2.70it/s]Batches:  28%|██▊       | 79/285 [00:30<01:15,  2.71it/s]Batches:  28%|██▊       | 80/285 [00:31<01:16,  2.69it/s]Batches:  28%|██▊       | 81/285 [00:31<01:15,  2.69it/s]Batches:  29%|██▉       | 82/285 [00:31<01:15,  2.68it/s]Batches:  29%|██▉       | 83/285 [00:32<01:15,  2.68it/s]Batches:  29%|██▉       | 84/285 [00:32<01:14,  2.68it/s]Batches:  30%|██▉       | 85/285 [00:32<01:15,  2.65it/s]Batches:  30%|███       | 86/285 [00:33<01:16,  2.60it/s]Batches:  31%|███       | 87/285 [00:33<01:15,  2.63it/s]Batches:  31%|███       | 88/285 [00:34<01:13,  2.67it/s]Batches:  31%|███       | 89/285 [00:34<01:12,  2.70it/s]Batches:  32%|███▏      | 90/285 [00:34<01:13,  2.64it/s]Batches:  32%|███▏      | 91/285 [00:35<01:12,  2.67it/s]Batches:  32%|███▏      | 92/285 [00:35<01:12,  2.65it/s]Batches:  33%|███▎      | 93/285 [00:35<01:10,  2.73it/s]Batches:  33%|███▎      | 94/285 [00:36<01:09,  2.74it/s]Batches:  33%|███▎      | 95/285 [00:36<01:09,  2.75it/s]Batches:  34%|███▎      | 96/285 [00:36<01:06,  2.84it/s]Batches:  34%|███▍      | 97/285 [00:37<01:03,  2.95it/s]Batches:  34%|███▍      | 98/285 [00:37<01:05,  2.86it/s]Batches:  35%|███▍      | 99/285 [00:37<01:04,  2.89it/s]Batches:  35%|███▌      | 100/285 [00:38<01:04,  2.89it/s]Batches:  35%|███▌      | 101/285 [00:38<01:02,  2.95it/s]Batches:  36%|███▌      | 102/285 [00:38<00:59,  3.07it/s]Batches:  36%|███▌      | 103/285 [00:39<00:58,  3.12it/s]Batches:  36%|███▋      | 104/285 [00:39<00:55,  3.26it/s]Batches:  37%|███▋      | 105/285 [00:40<01:04,  2.79it/s]Batches:  37%|███▋      | 106/285 [00:40<01:02,  2.88it/s]Batches:  38%|███▊      | 107/285 [00:40<00:56,  3.14it/s]Batches:  38%|███▊      | 108/285 [00:40<00:53,  3.33it/s]Batches:  38%|███▊      | 109/285 [00:41<00:52,  3.37it/s]Batches:  39%|███▊      | 110/285 [00:41<00:51,  3.37it/s]Batches:  39%|███▉      | 111/285 [00:41<00:49,  3.52it/s]Batches:  39%|███▉      | 112/285 [00:41<00:47,  3.63it/s]Batches:  40%|███▉      | 113/285 [00:42<00:47,  3.62it/s]Batches:  40%|████      | 114/285 [00:42<00:47,  3.61it/s]Batches:  40%|████      | 115/285 [00:42<00:46,  3.63it/s]Batches:  41%|████      | 116/285 [00:43<00:45,  3.73it/s]Batches:  41%|████      | 117/285 [00:43<00:43,  3.82it/s]Batches:  41%|████▏     | 118/285 [00:43<00:43,  3.83it/s]Batches:  42%|████▏     | 119/285 [00:43<00:41,  3.96it/s]Batches:  42%|████▏     | 120/285 [00:44<00:41,  3.95it/s]Batches:  42%|████▏     | 121/285 [00:44<00:40,  4.05it/s]Batches:  43%|████▎     | 122/285 [00:44<00:39,  4.10it/s]Batches:  43%|████▎     | 123/285 [00:44<00:42,  3.81it/s]Batches:  44%|████▎     | 124/285 [00:44<00:37,  4.27it/s]Batches:  44%|████▍     | 125/285 [00:45<00:50,  3.16it/s]Batches:  44%|████▍     | 126/285 [00:45<00:52,  3.06it/s]Batches:  45%|████▍     | 127/285 [00:46<00:54,  2.92it/s]Batches:  45%|████▍     | 128/285 [00:46<00:52,  2.97it/s]Batches:  45%|████▌     | 129/285 [00:46<00:53,  2.91it/s]Batches:  46%|████▌     | 130/285 [00:47<00:53,  2.87it/s]Batches:  46%|████▌     | 131/285 [00:47<00:48,  3.17it/s]Batches:  46%|████▋     | 132/285 [00:47<00:48,  3.18it/s]Batches:  47%|████▋     | 133/285 [00:48<00:47,  3.20it/s]Batches:  47%|████▋     | 134/285 [00:48<00:44,  3.37it/s]Batches:  47%|████▋     | 135/285 [00:48<00:44,  3.40it/s]Batches:  48%|████▊     | 136/285 [00:48<00:42,  3.48it/s]Batches:  48%|████▊     | 137/285 [00:49<00:40,  3.62it/s]Batches:  48%|████▊     | 138/285 [00:49<00:40,  3.64it/s]Batches:  49%|████▉     | 139/285 [00:49<00:38,  3.78it/s]Batches:  49%|████▉     | 140/285 [00:49<00:37,  3.82it/s]Batches:  49%|████▉     | 141/285 [00:50<00:38,  3.75it/s]Batches:  50%|████▉     | 142/285 [00:50<00:38,  3.67it/s]Batches:  50%|█████     | 143/285 [00:50<00:37,  3.76it/s]Batches:  51%|█████     | 144/285 [00:51<00:36,  3.83it/s]Batches:  51%|█████     | 145/285 [00:51<00:37,  3.73it/s]Batches:  51%|█████     | 146/285 [00:51<00:37,  3.72it/s]Batches:  52%|█████▏    | 147/285 [00:51<00:36,  3.75it/s]Batches:  52%|█████▏    | 148/285 [00:52<00:37,  3.67it/s]Batches:  52%|█████▏    | 149/285 [00:52<00:37,  3.62it/s]Batches:  53%|█████▎    | 150/285 [00:52<00:38,  3.51it/s]Batches:  53%|█████▎    | 151/285 [00:52<00:36,  3.69it/s]Batches:  53%|█████▎    | 152/285 [00:53<00:35,  3.79it/s]Batches:  54%|█████▎    | 153/285 [00:53<00:33,  3.93it/s]Batches:  54%|█████▍    | 154/285 [00:53<00:35,  3.66it/s]Batches:  54%|█████▍    | 155/285 [00:53<00:33,  3.86it/s]Batches:  55%|█████▍    | 156/285 [00:54<00:33,  3.91it/s]Batches:  55%|█████▌    | 157/285 [00:54<00:31,  4.07it/s]Batches:  55%|█████▌    | 158/285 [00:54<00:32,  3.95it/s]Batches:  56%|█████▌    | 159/285 [00:54<00:31,  4.03it/s]Batches:  56%|█████▌    | 160/285 [00:55<00:33,  3.71it/s]Batches:  56%|█████▋    | 161/285 [00:55<00:33,  3.74it/s]Batches:  57%|█████▋    | 162/285 [00:55<00:32,  3.80it/s]Batches:  57%|█████▋    | 163/285 [00:56<00:31,  3.88it/s]Batches:  58%|█████▊    | 164/285 [00:56<00:32,  3.73it/s]Batches:  58%|█████▊    | 165/285 [00:56<00:32,  3.70it/s]Batches:  58%|█████▊    | 166/285 [00:56<00:31,  3.79it/s]Batches:  59%|█████▊    | 167/285 [00:57<00:30,  3.85it/s]Batches:  59%|█████▉    | 168/285 [00:57<00:33,  3.51it/s]Batches:  59%|█████▉    | 169/285 [00:57<00:31,  3.70it/s]Batches:  60%|█████▉    | 170/285 [00:57<00:30,  3.81it/s]Batches:  60%|██████    | 171/285 [00:58<00:29,  3.82it/s]Batches:  60%|██████    | 172/285 [00:58<00:29,  3.84it/s]Batches:  61%|██████    | 173/285 [00:58<00:29,  3.78it/s]Batches:  61%|██████    | 174/285 [00:58<00:30,  3.68it/s]Batches:  61%|██████▏   | 175/285 [00:59<00:29,  3.71it/s]Batches:  62%|██████▏   | 176/285 [00:59<00:28,  3.80it/s]Batches:  62%|██████▏   | 177/285 [00:59<00:31,  3.48it/s]Batches:  62%|██████▏   | 178/285 [01:00<00:30,  3.47it/s]Batches:  63%|██████▎   | 179/285 [01:00<00:30,  3.46it/s]Batches:  63%|██████▎   | 180/285 [01:00<00:27,  3.79it/s]Batches:  64%|██████▎   | 181/285 [01:00<00:27,  3.84it/s]Batches:  64%|██████▍   | 182/285 [01:01<00:26,  3.93it/s]Batches:  64%|██████▍   | 183/285 [01:01<00:25,  3.97it/s]Batches:  65%|██████▍   | 184/285 [01:01<00:26,  3.79it/s]Batches:  65%|██████▍   | 185/285 [01:01<00:26,  3.78it/s]Batches:  65%|██████▌   | 186/285 [01:02<00:24,  4.08it/s]Batches:  66%|██████▌   | 187/285 [01:02<00:23,  4.17it/s]Batches:  66%|██████▌   | 188/285 [01:02<00:23,  4.10it/s]Batches:  66%|██████▋   | 189/285 [01:02<00:24,  3.92it/s]Batches:  67%|██████▋   | 190/285 [01:03<00:24,  3.81it/s]Batches:  67%|██████▋   | 191/285 [01:03<00:22,  4.15it/s]Batches:  67%|██████▋   | 192/285 [01:03<00:23,  4.03it/s]Batches:  68%|██████▊   | 193/285 [01:03<00:21,  4.30it/s]Batches:  68%|██████▊   | 194/285 [01:04<00:21,  4.16it/s]Batches:  68%|██████▊   | 195/285 [01:04<00:21,  4.21it/s]Batches:  69%|██████▉   | 196/285 [01:04<00:20,  4.38it/s]Batches:  69%|██████▉   | 197/285 [01:04<00:20,  4.34it/s]Batches:  69%|██████▉   | 198/285 [01:04<00:19,  4.51it/s]Batches:  70%|██████▉   | 199/285 [01:05<00:18,  4.61it/s]Batches:  70%|███████   | 200/285 [01:05<00:17,  4.74it/s]Batches:  71%|███████   | 201/285 [01:05<00:17,  4.85it/s]Batches:  71%|███████   | 202/285 [01:05<00:16,  4.97it/s]Batches:  71%|███████   | 203/285 [01:05<00:16,  5.09it/s]Batches:  72%|███████▏  | 204/285 [01:06<00:15,  5.24it/s]Batches:  72%|███████▏  | 205/285 [01:06<00:15,  5.27it/s]Batches:  72%|███████▏  | 206/285 [01:06<00:16,  4.74it/s]Batches:  73%|███████▎  | 207/285 [01:06<00:15,  5.13it/s]Batches:  73%|███████▎  | 208/285 [01:06<00:13,  5.50it/s]Batches:  73%|███████▎  | 209/285 [01:07<00:14,  5.36it/s]Batches:  74%|███████▎  | 210/285 [01:07<00:13,  5.69it/s]Batches:  74%|███████▍  | 211/285 [01:07<00:12,  6.01it/s]Batches:  74%|███████▍  | 212/285 [01:07<00:12,  5.81it/s]Batches:  75%|███████▍  | 213/285 [01:07<00:12,  5.77it/s]Batches:  75%|███████▌  | 214/285 [01:07<00:11,  6.08it/s]Batches:  75%|███████▌  | 215/285 [01:07<00:10,  6.41it/s]Batches:  76%|███████▌  | 216/285 [01:08<00:10,  6.53it/s]Batches:  76%|███████▋  | 218/285 [01:08<00:09,  7.37it/s]Batches:  77%|███████▋  | 219/285 [01:08<00:09,  6.86it/s]Batches:  77%|███████▋  | 220/285 [01:08<00:09,  6.69it/s]Batches:  78%|███████▊  | 221/285 [01:08<00:09,  6.88it/s]Batches:  78%|███████▊  | 222/285 [01:08<00:09,  6.78it/s]Batches:  78%|███████▊  | 223/285 [01:09<00:08,  7.09it/s]Batches:  79%|███████▊  | 224/285 [01:09<00:08,  7.09it/s]Batches:  79%|███████▉  | 226/285 [01:09<00:07,  8.16it/s]Batches:  80%|███████▉  | 227/285 [01:09<00:07,  7.79it/s]Batches:  80%|████████  | 228/285 [01:09<00:07,  7.82it/s]Batches:  80%|████████  | 229/285 [01:09<00:07,  7.83it/s]Batches:  81%|████████  | 231/285 [01:09<00:05,  9.72it/s]Batches:  82%|████████▏ | 233/285 [01:10<00:05, 10.06it/s]Batches:  82%|████████▏ | 234/285 [01:10<00:05,  9.73it/s]Batches:  82%|████████▏ | 235/285 [01:10<00:05,  9.72it/s]Batches:  83%|████████▎ | 237/285 [01:10<00:04, 11.56it/s]Batches:  84%|████████▍ | 239/285 [01:10<00:04,  9.98it/s]Batches:  85%|████████▍ | 241/285 [01:10<00:04,  9.67it/s]Batches:  85%|████████▌ | 243/285 [01:11<00:03, 10.91it/s]Batches:  86%|████████▌ | 245/285 [01:11<00:03, 10.84it/s]Batches:  87%|████████▋ | 247/285 [01:11<00:03, 10.42it/s]Batches:  87%|████████▋ | 249/285 [01:11<00:03, 10.99it/s]Batches:  88%|████████▊ | 251/285 [01:11<00:03, 10.31it/s]Batches:  89%|████████▉ | 253/285 [01:12<00:02, 11.66it/s]Batches:  89%|████████▉ | 255/285 [01:12<00:02, 11.27it/s]Batches:  90%|█████████ | 257/285 [01:12<00:02, 12.57it/s]Batches:  91%|█████████ | 259/285 [01:12<00:02, 11.83it/s]Batches:  92%|█████████▏| 261/285 [01:12<00:01, 12.02it/s]Batches:  92%|█████████▏| 263/285 [01:12<00:01, 11.55it/s]Batches:  93%|█████████▎| 265/285 [01:13<00:01, 11.37it/s]Batches:  94%|█████████▎| 267/285 [01:13<00:01, 11.22it/s]Batches:  94%|█████████▍| 269/285 [01:13<00:01, 11.31it/s]Batches:  95%|█████████▌| 272/285 [01:13<00:01, 12.26it/s]Batches:  96%|█████████▋| 275/285 [01:13<00:00, 13.02it/s]Batches:  98%|█████████▊| 278/285 [01:14<00:00, 13.68it/s]Batches:  98%|█████████▊| 280/285 [01:14<00:00, 11.81it/s]Batches:  99%|█████████▉| 282/285 [01:14<00:00, 10.32it/s]Batches: 100%|█████████▉| 284/285 [01:14<00:00, 10.89it/s]Batches: 100%|██████████| 285/285 [01:14<00:00,  3.81it/s]
+36,368 steps encoded in 75s
+Batches:   0%|          | 0/46 [00:00<?, ?it/s]Batches:   2%|▏         | 1/46 [00:00<00:26,  1.71it/s]Batches:   4%|▍         | 2/46 [00:00<00:21,  2.07it/s]Batches:   7%|▋         | 3/46 [00:01<00:19,  2.25it/s]Batches:   9%|▊         | 4/46 [00:01<00:17,  2.38it/s]Batches:  11%|█         | 5/46 [00:02<00:16,  2.49it/s]Batches:  13%|█▎        | 6/46 [00:02<00:15,  2.57it/s]Batches:  15%|█▌        | 7/46 [00:02<00:14,  2.63it/s]Batches:  17%|█▋        | 8/46 [00:03<00:14,  2.65it/s]Batches:  20%|█▉        | 9/46 [00:03<00:15,  2.35it/s]Batches:  22%|██▏       | 10/46 [00:04<00:13,  2.58it/s]Batches:  24%|██▍       | 11/46 [00:04<00:12,  2.85it/s]Batches:  26%|██▌       | 12/46 [00:04<00:10,  3.13it/s]Batches:  28%|██▊       | 13/46 [00:04<00:10,  3.21it/s]Batches:  30%|███       | 14/46 [00:05<00:09,  3.33it/s]Batches:  33%|███▎      | 15/46 [00:05<00:08,  3.51it/s]Batches:  35%|███▍      | 16/46 [00:05<00:07,  3.82it/s]Batches:  37%|███▋      | 17/46 [00:05<00:07,  3.78it/s]Batches:  39%|███▉      | 18/46 [00:06<00:06,  4.02it/s]Batches:  41%|████▏     | 19/46 [00:06<00:06,  4.08it/s]Batches:  43%|████▎     | 20/46 [00:06<00:05,  4.62it/s]Batches:  46%|████▌     | 21/46 [00:06<00:05,  4.91it/s]Batches:  48%|████▊     | 22/46 [00:06<00:04,  5.07it/s]Batches:  50%|█████     | 23/46 [00:07<00:04,  5.06it/s]Batches:  52%|█████▏    | 24/46 [00:07<00:03,  5.60it/s]Batches:  54%|█████▍    | 25/46 [00:07<00:03,  5.62it/s]Batches:  57%|█████▋    | 26/46 [00:07<00:03,  6.39it/s]Batches:  59%|█████▊    | 27/46 [00:07<00:03,  6.31it/s]Batches:  63%|██████▎   | 29/46 [00:07<00:02,  8.19it/s]Batches:  65%|██████▌   | 30/46 [00:07<00:02,  7.78it/s]Batches:  67%|██████▋   | 31/46 [00:08<00:02,  7.30it/s]Batches:  72%|███████▏  | 33/46 [00:08<00:01,  9.15it/s]Batches:  76%|███████▌  | 35/46 [00:08<00:00, 11.45it/s]Batches:  83%|████████▎ | 38/46 [00:08<00:00, 14.76it/s]Batches:  87%|████████▋ | 40/46 [00:08<00:00, 14.14it/s]Batches:  91%|█████████▏| 42/46 [00:08<00:00, 13.80it/s]Batches:  96%|█████████▌| 44/46 [00:08<00:00, 14.58it/s]Batches: 100%|██████████| 46/46 [00:09<00:00, 13.55it/s]Batches: 100%|██████████| 46/46 [00:09<00:00,  5.07it/s]
+Saved /Users/arminrez/Downloads/MSAI603_from_github/data/whowhen_pro/sentence_vectors.npz (steps (36368, 384), tasks (5810, 384))
+
+--- s03_models/s01_rules.py 
+
+--- s03_models/s02_logistic_regression.py 
+logreg C=0.01: val top-1 0.509
+logreg C=0.1: val top-1 0.513
+logreg C=1.0: val top-1 0.515
+logreg C=10.0: val top-1 0.515
+
+--- s03_models/s03_lightgbm_rank.py 
+/tmp/msai-pipeline/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+lightgbm leaves=15 iters=209: val top-1 0.781
+/tmp/msai-pipeline/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+lightgbm leaves=31 iters=154: val top-1 0.778
+/tmp/msai-pipeline/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+lightgbm leaves=63 iters=109: val top-1 0.767
+
+--- s03_models/s04_tfidf.py 
+artifact probe (6s): {
+ "validation": {
+  "auroc_all_steps": 0.9838877909618474,
+  "auroc_same_kind(action)": 0.9915817287250198,
+  "auroc_by_framework": {
+   "alfagent": 1.0,
+   "dylan": 0.903,
+   "macnet": 0.886,
+   "mathchat": 0.986,
+   "metagpt": 0.639,
+   "smolagents": 0.977
+  }
+ }
+}
+terms most indicative of the injected step: ['thought ll', 'that', 'df', 'boxed', 'thought to', 'thought since', 'since', 'll', 'the', 'since the', 'confident', 'yields', 'am confident', 'before', 'code web_search']
+
+--- s03_models/s05_per_step_mlp.py 
+device: mps
+  [per_step_mlp s0] epoch  0 loss 1.147 val top-1 0.559 (3.6s)
+  [per_step_mlp s0] epoch  1 loss 1.011 val top-1 0.648 (2.6s)
+  [per_step_mlp s0] epoch  2 loss 0.929 val top-1 0.699 (2.0s)
+  [per_step_mlp s0] epoch  3 loss 0.857 val top-1 0.721 (2.0s)
+  [per_step_mlp s0] epoch  4 loss 0.792 val top-1 0.743 (2.2s)
+  [per_step_mlp s0] epoch  5 loss 0.761 val top-1 0.746 (2.3s)
+  [per_step_mlp s0] epoch  6 loss 0.728 val top-1 0.742 (2.3s)
+  [per_step_mlp s0] epoch  7 loss 0.698 val top-1 0.743 (2.1s)
+  [per_step_mlp s0] epoch  8 loss 0.674 val top-1 0.777 (2.0s)
+  [per_step_mlp s0] epoch  9 loss 0.656 val top-1 0.771 (2.1s)
+  [per_step_mlp s0] epoch 10 loss 0.635 val top-1 0.781 (2.0s)
+  [per_step_mlp s0] epoch 11 loss 0.624 val top-1 0.785 (2.0s)
+  [per_step_mlp s0] epoch 12 loss 0.611 val top-1 0.773 (1.9s)
+  [per_step_mlp s0] epoch 13 loss 0.594 val top-1 0.791 (2.1s)
+  [per_step_mlp s0] epoch 14 loss 0.580 val top-1 0.810 (1.9s)
+  [per_step_mlp s0] epoch 15 loss 0.560 val top-1 0.813 (2.1s)
+  [per_step_mlp s0] epoch 16 loss 0.551 val top-1 0.802 (2.1s)
+  [per_step_mlp s0] epoch 17 loss 0.534 val top-1 0.820 (2.0s)
+  [per_step_mlp s0] epoch 18 loss 0.524 val top-1 0.798 (2.0s)
+  [per_step_mlp s0] epoch 19 loss 0.512 val top-1 0.834 (2.1s)
+  [per_step_mlp s0] epoch 20 loss 0.491 val top-1 0.816 (2.0s)
+  [per_step_mlp s0] epoch 21 loss 0.492 val top-1 0.810 (2.0s)
+  [per_step_mlp s0] epoch 22 loss 0.482 val top-1 0.835 (1.9s)
+  [per_step_mlp s0] epoch 23 loss 0.463 val top-1 0.798 (2.0s)
+  [per_step_mlp s0] epoch 24 loss 0.453 val top-1 0.809 (2.0s)
+  [per_step_mlp s0] epoch 25 loss 0.441 val top-1 0.829 (1.9s)
+  [per_step_mlp s0] epoch 26 loss 0.425 val top-1 0.799 (2.0s)
+  [per_step_mlp s0] epoch 27 loss 0.424 val top-1 0.827 (2.0s)
+  [per_step_mlp s0] epoch 28 loss 0.410 val top-1 0.836 (2.0s)
+  [per_step_mlp s0] epoch 29 loss 0.400 val top-1 0.810 (2.0s)
+  [per_step_mlp s0] epoch 30 loss 0.380 val top-1 0.818 (2.0s)
+  [per_step_mlp s0] epoch 31 loss 0.382 val top-1 0.827 (2.1s)
+  [per_step_mlp s0] epoch 32 loss 0.380 val top-1 0.813 (2.0s)
+  [per_step_mlp s0] epoch 33 loss 0.381 val top-1 0.822 (2.0s)
+  [per_step_mlp s0] epoch 34 loss 0.364 val top-1 0.831 (2.1s)
+  [per_step_mlp s1] epoch  0 loss 1.149 val top-1 0.594 (2.0s)
+  [per_step_mlp s1] epoch  1 loss 1.023 val top-1 0.669 (2.0s)
+  [per_step_mlp s1] epoch  2 loss 0.924 val top-1 0.716 (2.0s)
+  [per_step_mlp s1] epoch  3 loss 0.856 val top-1 0.736 (2.0s)
+  [per_step_mlp s1] epoch  4 loss 0.801 val top-1 0.741 (2.0s)
+  [per_step_mlp s1] epoch  5 loss 0.776 val top-1 0.757 (2.0s)
+  [per_step_mlp s1] epoch  6 loss 0.740 val top-1 0.746 (2.1s)
+  [per_step_mlp s1] epoch  7 loss 0.704 val top-1 0.738 (2.0s)
+  [per_step_mlp s1] epoch  8 loss 0.676 val top-1 0.779 (2.1s)
+  [per_step_mlp s1] epoch  9 loss 0.667 val top-1 0.774 (2.0s)
+  [per_step_mlp s1] epoch 10 loss 0.631 val top-1 0.781 (2.1s)
+  [per_step_mlp s1] epoch 11 loss 0.613 val top-1 0.795 (2.1s)
+  [per_step_mlp s1] epoch 12 loss 0.598 val top-1 0.791 (2.0s)
+  [per_step_mlp s1] epoch 13 loss 0.586 val top-1 0.798 (2.0s)
+  [per_step_mlp s1] epoch 14 loss 0.574 val top-1 0.806 (2.0s)
+  [per_step_mlp s1] epoch 15 loss 0.553 val top-1 0.774 (2.1s)
+  [per_step_mlp s1] epoch 16 loss 0.545 val top-1 0.806 (2.0s)
+  [per_step_mlp s1] epoch 17 loss 0.526 val top-1 0.806 (2.1s)
+  [per_step_mlp s1] epoch 18 loss 0.510 val top-1 0.806 (2.0s)
+  [per_step_mlp s1] epoch 19 loss 0.499 val top-1 0.820 (2.0s)
+  [per_step_mlp s1] epoch 20 loss 0.494 val top-1 0.816 (2.0s)
+  [per_step_mlp s1] epoch 21 loss 0.466 val top-1 0.795 (2.0s)
+  [per_step_mlp s1] epoch 22 loss 0.478 val top-1 0.806 (2.0s)
+  [per_step_mlp s1] epoch 23 loss 0.456 val top-1 0.831 (2.0s)
+  [per_step_mlp s1] epoch 24 loss 0.448 val top-1 0.829 (2.0s)
+  [per_step_mlp s1] epoch 25 loss 0.428 val top-1 0.810 (2.0s)
+  [per_step_mlp s1] epoch 26 loss 0.432 val top-1 0.829 (2.0s)
+  [per_step_mlp s1] epoch 27 loss 0.406 val top-1 0.813 (2.1s)
+  [per_step_mlp s1] epoch 28 loss 0.405 val top-1 0.822 (2.0s)
+  [per_step_mlp s1] epoch 29 loss 0.399 val top-1 0.807 (2.1s)
+  [per_step_mlp s2] epoch  0 loss 1.149 val top-1 0.559 (2.1s)
+  [per_step_mlp s2] epoch  1 loss 1.026 val top-1 0.685 (2.0s)
+  [per_step_mlp s2] epoch  2 loss 0.913 val top-1 0.731 (2.0s)
+  [per_step_mlp s2] epoch  3 loss 0.849 val top-1 0.748 (2.0s)
+  [per_step_mlp s2] epoch  4 loss 0.810 val top-1 0.757 (2.0s)
+  [per_step_mlp s2] epoch  5 loss 0.757 val top-1 0.763 (1.9s)
+  [per_step_mlp s2] epoch  6 loss 0.732 val top-1 0.767 (2.0s)
+  [per_step_mlp s2] epoch  7 loss 0.697 val top-1 0.768 (2.0s)
+  [per_step_mlp s2] epoch  8 loss 0.685 val top-1 0.767 (2.0s)
+  [per_step_mlp s2] epoch  9 loss 0.667 val top-1 0.795 (2.0s)
+  [per_step_mlp s2] epoch 10 loss 0.631 val top-1 0.803 (1.9s)
+  [per_step_mlp s2] epoch 11 loss 0.612 val top-1 0.798 (2.0s)
+  [per_step_mlp s2] epoch 12 loss 0.587 val top-1 0.814 (2.0s)
+  [per_step_mlp s2] epoch 13 loss 0.573 val top-1 0.811 (2.0s)
+  [per_step_mlp s2] epoch 14 loss 0.553 val top-1 0.777 (2.1s)
+  [per_step_mlp s2] epoch 15 loss 0.548 val top-1 0.804 (2.0s)
+  [per_step_mlp s2] epoch 16 loss 0.526 val top-1 0.831 (2.0s)
+  [per_step_mlp s2] epoch 17 loss 0.506 val top-1 0.803 (1.9s)
+  [per_step_mlp s2] epoch 18 loss 0.501 val top-1 0.821 (2.0s)
+  [per_step_mlp s2] epoch 19 loss 0.487 val top-1 0.813 (2.0s)
+  [per_step_mlp s2] epoch 20 loss 0.482 val top-1 0.818 (2.0s)
+  [per_step_mlp s2] epoch 21 loss 0.463 val top-1 0.822 (2.0s)
+  [per_step_mlp s2] epoch 22 loss 0.447 val top-1 0.821 (2.0s)
+       model  seed  best_val_top1  epochs_run  params
+per_step_mlp     0       0.836338          35 1459713
+per_step_mlp     1       0.830791          30 1459713
+per_step_mlp     2       0.830791          23 1459713
+
+--- s03_models/s06_hierarchical_transformer.py 
+device: mps
+  [hierarchical_transformer s0] epoch  0 loss 1.122 val top-1 0.559 (5.9s)
+  [hierarchical_transformer s0] epoch  1 loss 1.003 val top-1 0.631 (4.1s)
+  [hierarchical_transformer s0] epoch  2 loss 0.894 val top-1 0.673 (3.1s)
+  [hierarchical_transformer s0] epoch  3 loss 0.799 val top-1 0.689 (3.0s)
+  [hierarchical_transformer s0] epoch  4 loss 0.717 val top-1 0.687 (3.2s)
+  [hierarchical_transformer s0] epoch  5 loss 0.638 val top-1 0.716 (3.3s)
+  [hierarchical_transformer s0] epoch  6 loss 0.570 val top-1 0.727 (3.4s)
+  [hierarchical_transformer s0] epoch  7 loss 0.527 val top-1 0.721 (3.4s)
+  [hierarchical_transformer s0] epoch  8 loss 0.486 val top-1 0.731 (3.0s)
+  [hierarchical_transformer s0] epoch  9 loss 0.455 val top-1 0.739 (3.1s)
+  [hierarchical_transformer s0] epoch 10 loss 0.436 val top-1 0.746 (3.0s)
+  [hierarchical_transformer s0] epoch 11 loss 0.402 val top-1 0.739 (3.0s)
+  [hierarchical_transformer s0] epoch 12 loss 0.368 val top-1 0.738 (3.3s)
+  [hierarchical_transformer s0] epoch 13 loss 0.359 val top-1 0.727 (3.8s)
+  [hierarchical_transformer s0] epoch 14 loss 0.347 val top-1 0.755 (3.2s)
+  [hierarchical_transformer s0] epoch 15 loss 0.328 val top-1 0.745 (3.4s)
+  [hierarchical_transformer s0] epoch 16 loss 0.321 val top-1 0.753 (3.3s)
+  [hierarchical_transformer s0] epoch 17 loss 0.299 val top-1 0.752 (3.1s)
+  [hierarchical_transformer s0] epoch 18 loss 0.291 val top-1 0.743 (3.5s)
+  [hierarchical_transformer s0] epoch 19 loss 0.283 val top-1 0.752 (3.8s)
+  [hierarchical_transformer s0] epoch 20 loss 0.283 val top-1 0.746 (3.1s)
+  [hierarchical_transformer s1] epoch  0 loss 1.126 val top-1 0.570 (3.1s)
+  [hierarchical_transformer s1] epoch  1 loss 1.008 val top-1 0.624 (3.3s)
+  [hierarchical_transformer s1] epoch  2 loss 0.906 val top-1 0.670 (3.6s)
+  [hierarchical_transformer s1] epoch  3 loss 0.796 val top-1 0.698 (3.6s)
+  [hierarchical_transformer s1] epoch  4 loss 0.708 val top-1 0.707 (3.6s)
+  [hierarchical_transformer s1] epoch  5 loss 0.645 val top-1 0.709 (3.3s)
+  [hierarchical_transformer s1] epoch  6 loss 0.589 val top-1 0.742 (3.3s)
+  [hierarchical_transformer s1] epoch  7 loss 0.524 val top-1 0.741 (3.2s)
+  [hierarchical_transformer s1] epoch  8 loss 0.490 val top-1 0.725 (3.3s)
+  [hierarchical_transformer s1] epoch  9 loss 0.453 val top-1 0.743 (3.1s)
+  [hierarchical_transformer s1] epoch 10 loss 0.420 val top-1 0.741 (3.2s)
+  [hierarchical_transformer s1] epoch 11 loss 0.395 val top-1 0.745 (3.6s)
+  [hierarchical_transformer s1] epoch 12 loss 0.377 val top-1 0.749 (3.6s)
+  [hierarchical_transformer s1] epoch 13 loss 0.378 val top-1 0.736 (3.8s)
+  [hierarchical_transformer s1] epoch 14 loss 0.347 val top-1 0.753 (3.6s)
+  [hierarchical_transformer s1] epoch 15 loss 0.326 val top-1 0.766 (4.0s)
+  [hierarchical_transformer s1] epoch 16 loss 0.315 val top-1 0.738 (3.7s)
+  [hierarchical_transformer s1] epoch 17 loss 0.294 val top-1 0.749 (3.8s)
+  [hierarchical_transformer s1] epoch 18 loss 0.292 val top-1 0.746 (3.2s)
+  [hierarchical_transformer s1] epoch 19 loss 0.284 val top-1 0.746 (3.2s)
+  [hierarchical_transformer s1] epoch 20 loss 0.281 val top-1 0.718 (3.3s)
+  [hierarchical_transformer s1] epoch 21 loss 0.275 val top-1 0.760 (3.3s)
+  [hierarchical_transformer s2] epoch  0 loss 1.121 val top-1 0.533 (3.2s)
+  [hierarchical_transformer s2] epoch  1 loss 1.004 val top-1 0.624 (3.5s)
+  [hierarchical_transformer s2] epoch  2 loss 0.892 val top-1 0.656 (3.4s)
+  [hierarchical_transformer s2] epoch  3 loss 0.783 val top-1 0.666 (3.3s)
+  [hierarchical_transformer s2] epoch  4 loss 0.700 val top-1 0.705 (3.1s)
+  [hierarchical_transformer s2] epoch  5 loss 0.642 val top-1 0.723 (3.5s)
+  [hierarchical_transformer s2] epoch  6 loss 0.576 val top-1 0.743 (3.4s)
+  [hierarchical_transformer s2] epoch  7 loss 0.523 val top-1 0.732 (3.6s)
+  [hierarchical_transformer s2] epoch  8 loss 0.481 val top-1 0.724 (3.5s)
+  [hierarchical_transformer s2] epoch  9 loss 0.456 val top-1 0.745 (3.7s)
+  [hierarchical_transformer s2] epoch 10 loss 0.412 val top-1 0.724 (3.2s)
+  [hierarchical_transformer s2] epoch 11 loss 0.403 val top-1 0.731 (3.4s)
+  [hierarchical_transformer s2] epoch 12 loss 0.376 val top-1 0.752 (3.2s)
+  [hierarchical_transformer s2] epoch 13 loss 0.356 val top-1 0.748 (3.2s)
+  [hierarchical_transformer s2] epoch 14 loss 0.343 val top-1 0.759 (3.5s)
+  [hierarchical_transformer s2] epoch 15 loss 0.342 val top-1 0.741 (3.2s)
+  [hierarchical_transformer s2] epoch 16 loss 0.316 val top-1 0.748 (3.2s)
+  [hierarchical_transformer s2] epoch 17 loss 0.303 val top-1 0.741 (3.2s)
+  [hierarchical_transformer s2] epoch 18 loss 0.292 val top-1 0.742 (3.4s)
+  [hierarchical_transformer s2] epoch 19 loss 0.283 val top-1 0.749 (3.3s)
+  [hierarchical_transformer s2] epoch 20 loss 0.266 val top-1 0.760 (3.2s)
+  [hierarchical_transformer s2] epoch 21 loss 0.267 val top-1 0.736 (3.3s)
+  [hierarchical_transformer s2] epoch 22 loss 0.258 val top-1 0.743 (3.2s)
+  [hierarchical_transformer s2] epoch 23 loss 0.249 val top-1 0.742 (3.1s)
+  [hierarchical_transformer s2] epoch 24 loss 0.244 val top-1 0.749 (3.2s)
+  [hierarchical_transformer s2] epoch 25 loss 0.229 val top-1 0.761 (3.2s)
+  [hierarchical_transformer s2] epoch 26 loss 0.241 val top-1 0.743 (3.2s)
+  [hierarchical_transformer s2] epoch 27 loss 0.221 val top-1 0.749 (3.2s)
+  [hierarchical_transformer s2] epoch 28 loss 0.225 val top-1 0.755 (3.1s)
+  [hierarchical_transformer s2] epoch 29 loss 0.215 val top-1 0.756 (3.2s)
+  [hierarchical_transformer s2] epoch 30 loss 0.228 val top-1 0.761 (3.2s)
+  [hierarchical_transformer s2] epoch 31 loss 0.195 val top-1 0.767 (3.2s)
+  [hierarchical_transformer s2] epoch 32 loss 0.202 val top-1 0.768 (3.1s)
+  [hierarchical_transformer s2] epoch 33 loss 0.183 val top-1 0.746 (3.2s)
+  [hierarchical_transformer s2] epoch 34 loss 0.194 val top-1 0.763 (3.1s)
+  [hierarchical_transformer s2] epoch 35 loss 0.183 val top-1 0.775 (3.2s)
+  [hierarchical_transformer s2] epoch 36 loss 0.182 val top-1 0.759 (3.2s)
+  [hierarchical_transformer s2] epoch 37 loss 0.185 val top-1 0.761 (3.1s)
+  [hierarchical_transformer s2] epoch 38 loss 0.174 val top-1 0.766 (3.1s)
+  [hierarchical_transformer s2] epoch 39 loss 0.174 val top-1 0.775 (3.5s)
+                   model  seed  best_val_top1  epochs_run  params
+            per_step_mlp     0       0.836338          35 1459713
+            per_step_mlp     1       0.830791          30 1459713
+            per_step_mlp     2       0.830791          23 1459713
+hierarchical_transformer     0       0.754508          21 1987073
+hierarchical_transformer     1       0.765603          22 1987073
+hierarchical_transformer     2       0.775312          40 1987073
+
+--- write_top1_report.py 
+# Results on the `validation` split (721 runs, 301 task groups)
+
+| model                    | family             | top-1 [95% CI]       | seed sd   |   top3 |   within1 |   mrr |
+|:-------------------------|:-------------------|:---------------------|:----------|-------:|----------:|------:|
+| Random step              | heuristic          | 26.2% [23.2%, 28.5%] |           |  0.694 |     0.6   | 0.501 |
+| First step               | heuristic          | 6.5% [4.6%, 8.8%]    |           |  0.606 |     0.387 | 0.376 |
+| Last step                | heuristic          | 46.3% [39.2%, 52.0%] |           |  0.76  |     0.642 | 0.627 |
+| First tool error         | heuristic          | 34.8% [29.1%, 40.0%] |           |  0.632 |     0.639 | 0.544 |
+| Positional prior         | heuristic          | 45.7% [38.6%, 51.4%] |           |  0.706 |     0.641 | 0.61  |
+| Logistic regression      | per-step features  | 51.5% [44.0%, 57.8%] |           |  0.818 |     0.724 | 0.683 |
+| LightGBM LambdaRank      | per-step features  | 78.1% [74.6%, 81.4%] |           |  0.951 |     0.908 | 0.869 |
+| TF-IDF                   | per-step text      | 90.8% [88.1%, 93.6%] |           |  0.982 |     0.929 | 0.947 |
+| Per-step MLP             | one step at a time | 83.3% [80.1%, 86.6%] | 0.003     |  0.963 |     0.892 | 0.9   |
+| Hierarchical transformer | whole run          | 76.5% [72.9%, 80.2%] | 0.010     |  0.934 |     0.861 | 0.855 |
+
+## Paired comparisons (same runs)
+
+| comparison                                      |   diff_top1 |   diff_ci_lo |   diff_ci_hi | only_first/second_right_s0   | mcnemar_p_s0   | only_first/second_right_s1   | mcnemar_p_s1   | only_first/second_right_s2   | mcnemar_p_s2   | only_first/second_right   | mcnemar_p   |
+|:------------------------------------------------|------------:|-------------:|-------------:|:-----------------------------|:---------------|:-----------------------------|:---------------|:-----------------------------|:---------------|:--------------------------|:------------|
+| Hierarchical transformer vs Per-step MLP        |     -0.0675 |      -0.0897 |      -0.0457 | 29/88                        | <0.0001        | 33/80                        | <0.0001        | 36/76                        | 0.0002         |                           |             |
+| Hierarchical transformer vs LightGBM LambdaRank |     -0.0157 |      -0.0527 |       0.0203 | 77/96                        | 0.1710         | 84/95                        | 0.4549         | 81/85                        | 0.8160         |                           |             |
+| LightGBM LambdaRank vs Logistic regression      |      0.2663 |       0.2046 |       0.3346 |                              |                |                              |                |                              |                | 212/20                    | <0.0001     |
+| Logistic regression vs TF-IDF                   |     -0.3939 |      -0.4706 |      -0.328  |                              |                |                              |                |                              |                | 12/296                    | <0.0001     |
+| Hierarchical transformer vs TF-IDF              |     -0.1433 |      -0.1773 |      -0.11   | 21/132                       | <0.0001        | 23/126                       | <0.0001        | 24/120                       | <0.0001        |                           |             |
+| Per-step MLP vs TF-IDF                          |     -0.0758 |      -0.1055 |      -0.0457 | 31/83                        | <0.0001        | 26/82                        | <0.0001        | 28/84                        | <0.0001        |                           |             |
+
+Wrote /Users/arminrez/Downloads/MSAI603_from_github/outputs/04_validation/results.md

@@ -1,20 +1,0 @@
-Step numbering check: share of runs whose labelled agent acts at mistake_step + offset
-                match-2  match-1  match+0  match+1  match+2
-subset                                                     
-ww_algorithm      0.151    0.175    0.976    0.135    0.286
-ww_handcrafted    0.155    0.207    0.897    0.276    0.207
-labels outside the history (run dropped): {'ww_algorithm': 0, 'ww_handcrafted': 3}
-Saved 181 runs / 3,985 steps: {'ww_algorithm': 126, 'ww_handcrafted': 55}
-runs kept although the labelled agent differs at the labelled step: 6
-shares a task with: {'train': 0, 'val': 0, 'test': 0, 'heldout_fw': 34}
-steps per run: {'ww_algorithm': {'min': 5.0, '50%': 10.0, 'max': 10.0}, 'ww_handcrafted': {'min': 4.0, '50%': 36.0, 'max': 129.0}}
-W1124 21:01:35.744000 45812 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8430.02it/s]
-embedded (3985, 384) (181, 384)
-saved feature-model predictions for 181 runs (not scored)
-saved mlp_nocontext_s0 max trained position 29
-saved mlp_nocontext_s1 max trained position 29
-saved mlp_nocontext_s2 max trained position 29
-saved transformer_s0 max trained position 29
-saved transformer_s1 max trained position 29
-saved transformer_s2 max trained position 29

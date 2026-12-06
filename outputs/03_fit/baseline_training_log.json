@@ -1,0 +1,52 @@
+{
+ "logreg": {
+  "C": 1.0,
+  "validation_top1": 0.5145631067961165
+ },
+ "lightgbm_rank": {
+  "num_leaves": 15,
+  "iters": 209,
+  "validation_top1": 0.7808599167822469
+ },
+ "artifact_probe": {
+  "validation": {
+   "auroc_all_steps": 0.9838877909618474,
+   "auroc_same_kind(action)": 0.9915817287250198,
+   "auroc_by_framework": {
+    "alfagent": 1.0,
+    "dylan": 0.903,
+    "macnet": 0.886,
+    "mathchat": 0.986,
+    "metagpt": 0.639,
+    "smolagents": 0.977
+   }
+  },
+  "top_terms_for_injected": [
+   "thought ll",
+   "that",
+   "df",
+   "boxed",
+   "thought to",
+   "thought since",
+   "since",
+   "ll",
+   "the",
+   "since the",
+   "confident",
+   "yields",
+   "am confident",
+   "before",
+   "code web_search",
+   "final_answer",
+   "placement",
+   "already",
+   "so",
+   "that the",
+   "it",
+   "in",
+   "thought based",
+   "based",
+   "based on"
+  ]
+ }
+}

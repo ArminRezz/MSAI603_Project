@@ -8,6 +8,5 @@ matplotlib
 tabulate
 tqdm
 huggingface_hub
-datasets
 torch
 sentence-transformers
